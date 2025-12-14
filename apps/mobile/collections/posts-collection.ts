@@ -13,6 +13,8 @@ const postsSchema = z.object({
   content: z.string(),
 })
 
+export type Post = z.infer<typeof postsSchema>
+
 export const postsCollection = createCollection(
   electricCollectionOptions({
     id: 'posts',
