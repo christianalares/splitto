@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider   = "prisma-client"
+  engineType = "client"
+  output     = "../src/generated"
+  runtime    = "cloudflare"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_DIRECT")
+}
+
+model Testing {
+  id         String   @id @default(cuid(2))
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("testings")
+}
+
+model Post {
+  id         String   @id @default(cuid(2))
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  title      String
+  content    String
+
+  @@map("posts")
+}

@@ -1,50 +1,139 @@
-# Welcome to your Expo app 👋
+# API Routes Monorepo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A Turborepo monorepo containing a mobile app and an API server.
 
-## Get started
+## Structure
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+apps/
+├── api/          # Hono API server
+└── mobile/       # Expo/React Native mobile app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+### Prerequisites
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node.js >= 18
+- pnpm (recommended package manager)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Installation
 
-## Join the community
+```bash
+pnpm install
+```
 
-Join our community of developers creating universal apps.
+### Development
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Run both apps in development mode:
+
+```bash
+pnpm dev
+```
+
+Or run them individually:
+
+```bash
+# Run API server only
+pnpm api
+
+# Run mobile app only
+pnpm mobile
+```
+
+### Mobile App Scripts
+
+```bash
+# Start Expo dev server
+pnpm mobile
+
+# Run on Android
+pnpm mobile:android
+
+# Run on iOS
+pnpm mobile:ios
+
+# Run on web
+pnpm mobile:web
+```
+
+### API Server
+
+The API server runs on `http://localhost:3001` and provides:
+- `/api/posts` - Electric SQL proxy endpoint
+- `/health` - Health check endpoint
+
+### Build
+
+Build all apps:
+
+```bash
+pnpm build
+```
+
+### Type Checking
+
+Run type checking across all apps:
+
+```bash
+pnpm typecheck
+```
+
+### Linting
+
+Run linting across all apps:
+
+```bash
+pnpm lint
+```
+
+## Apps
+
+### @repo/api
+
+A Hono API server that proxies requests to Electric SQL.
+
+**Tech Stack:**
+- Hono
+- Node.js
+- TypeScript
+
+**Scripts:**
+- `pnpm dev` - Start development server with watch mode
+- `pnpm start` - Start production server
+- `pnpm build` - Build TypeScript
+- `pnpm typecheck` - Run type checking
+
+### @repo/mobile
+
+An Expo/React Native mobile application.
+
+**Tech Stack:**
+- Expo
+- React Native
+- React Navigation
+- TanStack DB
+- Electric SQL Collection
+
+**Scripts:**
+- `pnpm start` - Start Expo dev server
+- `pnpm android` - Run on Android
+- `pnpm ios` - Run on iOS
+- `pnpm web` - Run on web
+- `pnpm lint` - Run Biome
+- `pnpm typecheck` - Run type checking
+
+## Turborepo
+
+This monorepo uses [Turborepo](https://turbo.build/repo) for task orchestration and caching.
+
+### Remote Caching
+
+Turborepo can use a technique known as [Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+
+To enable remote caching:
+
+```bash
+npx turbo login
+npx turbo link
+```
