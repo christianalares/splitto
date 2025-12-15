@@ -1,5 +1,8 @@
 import '@/global.css'
 
+import { ConvexQueryClient } from '@convex-dev/react-query'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ConvexProvider, ConvexReactClient } from 'convex/react'
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { HeroUINativeProvider } from 'heroui-native'
@@ -35,6 +38,21 @@ function RootRouter() {
   )
 }
 
+const convex = new ConvexReactClient(process.env.EXPO_PUBLIC_CONVEX_URL!, {
+  unsavedChangesWarning: false,
+})
+
+const convexQueryClient = new ConvexQueryClient(convex)
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      queryKeyHashFn: convexQueryClient.hashFn(),
+      queryFn: convexQueryClient.queryFn(),
+    },
+  },
+})
+convexQueryClient.connect(queryClient)
+
 export default function RootLayout() {
   useEffect(() => {
     Uniwind.setTheme('system')
@@ -43,9 +61,13 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <HeroUINativeProvider>
-        <AuthProvider>
-          <RootRouter />
-        </AuthProvider>
+        <ConvexProvider client={convex}>
+          <QueryClientProvider client={queryClient}>
+            <AuthProvider>
+              <RootRouter />
+            </AuthProvider>
+          </QueryClientProvider>
+        </ConvexProvider>
       </HeroUINativeProvider>
     </GestureHandlerRootView>
   )

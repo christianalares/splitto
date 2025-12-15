@@ -14,7 +14,8 @@
       "!**/scripts/reset-project.js",
       "!**/worker-configuration.d.ts",
       "!**/mobile/ios",
-      "!**/uniwind-types.d.ts"
+      "!**/uniwind-types.d.ts",
+      "!**/convex/_generated"
     ],
     "ignoreUnknown": false
   },
@@ -27,7 +28,10 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "recommended": true,
+      "style": {
+        "noNonNullAssertion": "off"
+      }
     }
   },
   "javascript": {

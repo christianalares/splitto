@@ -13,6 +13,7 @@
     "reset-project": "node ./scripts/reset-project.js"
   },
   "dependencies": {
+    "@convex-dev/react-query": "^0.1.0",
     "@expo/vector-icons": "^15.0.3",
     "@gorhom/bottom-sheet": "^5",
     "@paralleldrive/cuid2": "^3.0.4",
@@ -23,6 +24,8 @@
     "@tanstack/db": "^0.5.0",
     "@tanstack/electric-db-collection": "^0.2.0",
     "@tanstack/react-db": "^0.1.44",
+    "@tanstack/react-query": "^5.90.12",
+    "convex": "^1.31.0",
     "expo": "~54.0.23",
     "expo-constants": "~18.0.10",
     "expo-font": "~14.0.9",
