@@ -1,11 +1,12 @@
+import { useQuery } from '@tanstack/react-query'
 import { Tabs } from 'expo-router'
 import { useThemeColor } from 'heroui-native'
 import { Pressable, Text } from 'react-native'
 import { useUniwind } from 'uniwind'
-
 import { HapticTab } from '@/components/haptic-tab'
 import { IconSymbol } from '@/components/ui/icon-symbol'
 import { useAuth } from '@/context/auth-context'
+import { queryKeys } from '@/query-keys'
 
 export default function TabLayout() {
   const { theme } = useUniwind()
@@ -14,6 +15,10 @@ export default function TabLayout() {
   const backgroundColor = useThemeColor('background')
   const foregroundColor = useThemeColor('foreground')
   const { signOut } = useAuth()
+
+  // Prefetch posts
+  useQuery(queryKeys.posts.get())
+
   return (
     <Tabs
       screenOptions={{

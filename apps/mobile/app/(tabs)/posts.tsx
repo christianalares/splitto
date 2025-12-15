@@ -3,11 +3,11 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button } from 'heroui-native'
 import { FlatList, Text, View } from 'react-native'
 import { api } from '@/convex/_generated/api'
-import type { Doc, Id } from '@/convex/_generated/dataModel'
-import { queryKeys } from '@/query-keys'
+import type { Id } from '@/convex/_generated/dataModel'
+import { type QueryResults, queryKeys } from '@/query-keys'
 
 type PostProps = {
-  post: Doc<'posts'>
+  post: QueryResults['posts']['get'][number]
 }
 
 const PostCard = ({ post }: PostProps) => {
@@ -40,13 +40,13 @@ const PostCard = ({ post }: PostProps) => {
         </Button>
       </View>
       <Text className="text-sm text-muted mb-2">{post.content}</Text>
-      <Text className="text-xs text-muted">{post._creationTime}</Text>
+      <Text className="text-xs text-muted">{post.createdAt.toLocaleString()}</Text>
     </View>
   )
 }
 
 export default function PostsScreen() {
-  const { data, isLoading } = useQuery(queryKeys.posts.list())
+  const { data, isLoading } = useQuery(queryKeys.posts.get())
   const posts = data ?? []
   const createPostMutation = useMutation({
     mutationFn: useConvexMutation(api.posts.createPost).withOptimisticUpdate((localStore, args) => {
