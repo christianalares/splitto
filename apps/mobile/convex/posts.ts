@@ -2,14 +2,14 @@
 import { v } from 'convex/values'
 import { mutation, query } from './_generated/server'
 
-export const list = query({
+export const getPosts = query({
   args: {},
   handler: async (ctx) => {
     return await ctx.db.query('posts').collect()
   },
 })
 
-export const create = mutation({
+export const createPost = mutation({
   args: {
     title: v.string(),
     content: v.string(),
@@ -19,7 +19,7 @@ export const create = mutation({
   },
 })
 
-export const remove = mutation({
+export const deletePost = mutation({
   args: {
     id: v.id('posts'),
   },

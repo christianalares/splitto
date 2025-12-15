@@ -4,7 +4,7 @@ import { api } from '@/convex/_generated/api'
 
 const listPosts = () => {
   return queryOptions({
-    ...convexQuery(api.posts.list),
+    ...convexQuery(api.posts.getPosts),
   })
 }
 

@@ -12,10 +12,10 @@ type PostProps = {
 
 const PostCard = ({ post }: PostProps) => {
   const deletePostMutation = useMutation({
-    mutationFn: useConvexMutation(api.posts.remove).withOptimisticUpdate((localStore, args) => {
-      const currentPosts = localStore.getQuery(api.posts.list) ?? []
+    mutationFn: useConvexMutation(api.posts.deletePost).withOptimisticUpdate((localStore, args) => {
+      const currentPosts = localStore.getQuery(api.posts.getPosts) ?? []
       localStore.setQuery(
-        api.posts.list,
+        api.posts.getPosts,
         {},
         currentPosts.filter((p) => p._id !== args.id),
       )
@@ -49,9 +49,9 @@ export default function PostsScreen() {
   const { data, isLoading } = useQuery(queryKeys.posts.list())
   const posts = data ?? []
   const createPostMutation = useMutation({
-    mutationFn: useConvexMutation(api.posts.create).withOptimisticUpdate((localStore, args) => {
-      const currentPosts = localStore.getQuery(api.posts.list) ?? []
-      localStore.setQuery(api.posts.list, {}, [
+    mutationFn: useConvexMutation(api.posts.createPost).withOptimisticUpdate((localStore, args) => {
+      const currentPosts = localStore.getQuery(api.posts.getPosts) ?? []
+      localStore.setQuery(api.posts.getPosts, {}, [
         ...currentPosts,
         {
           _creationTime: Date.now(),
