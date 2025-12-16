@@ -38,9 +38,21 @@ function RootRouter() {
         <Stack.Protected guard={isAuthenticated}>
           <Stack.Screen name="(tabs)" />
         </Stack.Protected>
+
         <Stack.Protected guard={!isAuthenticated}>
-          <Stack.Screen name="(groups)" />
+          <Stack.Screen name="index" />
         </Stack.Protected>
+
+        <Stack.Screen
+          name="test-modal"
+          options={{
+            presentation: 'formSheet',
+            headerShown: false,
+            sheetGrabberVisible: true,
+            sheetAllowedDetents: [0.5, 1.0],
+            sheetCornerRadius: 24,
+          }}
+        />
       </Stack>
       <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
     </View>

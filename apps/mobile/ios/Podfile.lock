@@ -50,6 +50,8 @@ PODS:
     - SDWebImageWebPCoder (~> 0.14.6)
   - ExpoKeepAwake (15.0.7):
     - ExpoModulesCore
+  - ExpoLinearGradient (15.0.8):
+    - ExpoModulesCore
   - ExpoLinking (8.0.8):
     - ExpoModulesCore
   - ExpoModulesCore (3.0.25):
@@ -2090,6 +2092,7 @@ DEPENDENCIES:
   - "ExpoHead (from `../../../node_modules/.pnpm/expo-router@6.0.14_@expo+metro-runtime@6.1.2_@types+react@19.1.17_expo-constants@18.0.10_expo_ub7wucjb2uzutrzqt6e3lrlsiu/node_modules/expo-router/ios`)"
   - "ExpoImage (from `../../../node_modules/.pnpm/expo-image@3.0.10_expo@54.0.23_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.1_ayn4wfdtiocygexb6lrxgl6vhi/node_modules/expo-image/ios`)"
   - "ExpoKeepAwake (from `../../../node_modules/.pnpm/expo-keep-awake@15.0.7_expo@54.0.23_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_gh622lm34bhpscmxgwu7qb3q6a/node_modules/expo-keep-awake/ios`)"
+  - "ExpoLinearGradient (from `../../../node_modules/.pnpm/expo-linear-gradient@15.0.8_expo@54.0.23_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-ro_oyksqtrrsavpn5ivay3exn6e6y/node_modules/expo-linear-gradient/ios`)"
   - "ExpoLinking (from `../../../node_modules/.pnpm/expo-linking@8.0.8_expo@54.0.23_react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0__react@19.1.0/node_modules/expo-linking/ios`)"
   - "ExpoModulesCore (from `../../../node_modules/.pnpm/expo-modules-core@3.0.25_react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0__react@19.1.0/node_modules/expo-modules-core`)"
   - "ExpoSecureStore (from `../../../node_modules/.pnpm/expo-secure-store@15.0.8_expo@54.0.23_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_h2a765hemt3nsuknykxpllxwzm/node_modules/expo-secure-store/ios`)"
@@ -2206,6 +2209,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/.pnpm/expo-image@3.0.10_expo@54.0.23_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.1_ayn4wfdtiocygexb6lrxgl6vhi/node_modules/expo-image/ios"
   ExpoKeepAwake:
     :path: "../../../node_modules/.pnpm/expo-keep-awake@15.0.7_expo@54.0.23_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_gh622lm34bhpscmxgwu7qb3q6a/node_modules/expo-keep-awake/ios"
+  ExpoLinearGradient:
+    :path: "../../../node_modules/.pnpm/expo-linear-gradient@15.0.8_expo@54.0.23_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-ro_oyksqtrrsavpn5ivay3exn6e6y/node_modules/expo-linear-gradient/ios"
   ExpoLinking:
     :path: "../../../node_modules/.pnpm/expo-linking@8.0.8_expo@54.0.23_react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0__react@19.1.0/node_modules/expo-linking/ios"
   ExpoModulesCore:
@@ -2382,6 +2387,7 @@ SPEC CHECKSUMS:
   ExpoHead: e317214fa14edeaf17748d39ec9e550a3d1194fb
   ExpoImage: 9c3428921c536ab29e5c6721d001ad5c1f469566
   ExpoKeepAwake: 1a2e820692e933c94a565ec3fbbe38ac31658ffe
+  ExpoLinearGradient: 809102bdb979f590083af49f7fa4805cd931bd58
   ExpoLinking: f051f28e50ea9269ff539317c166adec81d9342d
   ExpoModulesCore: aa1a8e103d41de84baa5d7c6b98314e2230f1eef
   ExpoSecureStore: d32f751874a2ceb5aaeebeb3578e165c1ba2b24a

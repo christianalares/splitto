@@ -1,4 +1,14 @@
-import { Bell, FileStack, type LucideProps, Plus, Settings, Users } from 'lucide-react-native'
+import {
+  Bell,
+  ChevronRight,
+  FileStack,
+  type LucideProps,
+  Plus,
+  Settings,
+  TrendingDown,
+  TrendingUp,
+  Users,
+} from 'lucide-react-native'
 import { withUniwind } from 'uniwind'
 
 const icons = {
@@ -7,6 +17,9 @@ const icons = {
   bell: withUniwind(Bell),
   users: withUniwind(Users),
   fileStack: withUniwind(FileStack),
+  chevronRight: withUniwind(ChevronRight),
+  tendingDown: withUniwind(TrendingDown),
+  tendingUp: withUniwind(TrendingUp),
 }
 
 export type IconName = keyof typeof icons

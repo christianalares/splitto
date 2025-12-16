@@ -36,7 +36,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="(groups)"
         options={{
           title: 'Groups',
           headerTitleAlign: 'left',

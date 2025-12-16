@@ -1,13 +1,14 @@
-import { Link } from 'expo-router'
+import { router } from 'expo-router'
 import { Button } from 'heroui-native'
+import { View } from 'react-native'
 import { Icon } from './ui/icon'
 
 export const AddGroupButton = () => {
   return (
-    <Button isIconOnly size="sm" className="mr-4">
-      <Link href="/(tabs)/index/create-group">
+    <View className="flex-row gap-2 mr-4">
+      <Button isIconOnly size="sm" onPress={() => router.push('/(tabs)/(groups)/create-group')}>
         <Icon name="plus" size={16} className="text-background" />
-      </Link>
-    </Button>
+      </Button>
+    </View>
   )
 }
