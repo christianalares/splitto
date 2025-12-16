@@ -1,7 +1,6 @@
 import { Avatar, Card, Chip, cn, PressableFeedback } from 'heroui-native'
 import { Image, View } from 'react-native'
 import type { QueryResults } from '@/query-keys'
-import { Icon } from './ui/icon'
 
 type GroupCardProps = {
   group: QueryResults['groups']['get'][number]
@@ -78,11 +77,6 @@ export const GroupCard = ({ group, index }: GroupCardProps) => {
 
               <View>
                 <Chip variant="soft" color={isPlus ? 'success' : 'danger'}>
-                  {/* <Icon
-                    name={isPlus ? 'tendingUp' : 'tendingDown'}
-                    size={16}
-                    className={isPlus ? 'text-success' : 'text-danger'}
-                  /> */}
                   <Chip.Label>
                     {new Intl.NumberFormat('en-US', {
                       style: 'currency',

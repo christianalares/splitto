@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { FlatList, Text, View } from 'react-native'
 import { GroupCard } from '@/components/group-card'
-import { QueryResults, queryKeys } from '@/query-keys'
+import { queryKeys } from '@/query-keys'
 
 export default function GroupsScreen() {
   const { data, isLoading } = useQuery(queryKeys.groups.get())
