@@ -2,6 +2,7 @@ import {
   Bell,
   ChevronRight,
   FileStack,
+  ImagePlus,
   type LucideProps,
   Plus,
   Settings,
@@ -20,6 +21,7 @@ const icons = {
   chevronRight: withUniwind(ChevronRight),
   tendingDown: withUniwind(TrendingDown),
   tendingUp: withUniwind(TrendingUp),
+  imagePlus: withUniwind(ImagePlus),
 }
 
 export type IconName = keyof typeof icons

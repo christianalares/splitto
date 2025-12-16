@@ -15,6 +15,7 @@ export default defineSchema({
     name: v.string(),
     createdBy: v.id('users'),
     isArchived: v.boolean(),
+    imageStorageId: v.optional(v.id('_storage')),
   }).index('by_createdBy', ['createdBy']),
 
   // Group Members

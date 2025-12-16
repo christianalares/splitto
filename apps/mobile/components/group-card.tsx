@@ -19,7 +19,9 @@ export const GroupCard = ({ group, index }: GroupCardProps) => {
             <View className="flex flex-row items-center gap-4">
               <Image
                 source={{
-                  uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/demo1.jpg',
+                  uri:
+                    group.imageUrl ??
+                    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/demo1.jpg',
                 }}
                 className="size-12 rounded-xl"
               />

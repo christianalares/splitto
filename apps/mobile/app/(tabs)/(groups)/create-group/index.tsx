@@ -1,9 +1,9 @@
 import { useConvexMutation } from '@convex-dev/react-query'
 import { useMutation } from '@tanstack/react-query'
-import { router, useRouter } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { Button, TextField } from 'heroui-native'
 import { Controller } from 'react-hook-form'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import z from 'zod'
 import { Icon } from '@/components/ui/icon'
 import { api } from '@/convex/_generated/api'
@@ -20,8 +20,9 @@ const CreateGroupScreen = () => {
 
   const createGroupMutation = useMutation({
     mutationFn: useConvexMutation(api.groups.createGroup),
-    onSuccess: () => {
-      router.replace('..')
+    onSuccess: (groupId) => {
+      // Navigate to upload image step with the new groupId
+      router.push(`/(tabs)/(groups)/create-group/upload-image?groupId=${groupId}`)
     },
   })
 
@@ -35,7 +36,6 @@ const CreateGroupScreen = () => {
 
   return (
     <View className="flex-1 p-4">
-      <Text className="text-2xl font-bold text-foreground mb-4">Create Group</Text>
       <TextField
         isInvalid={!!form.formState.errors.name}
         isDisabled={createGroupMutation.isPending}
