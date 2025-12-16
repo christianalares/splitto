@@ -1,11 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { Tabs } from 'expo-router'
 import { useThemeColor } from 'heroui-native'
-import { Pressable, Text } from 'react-native'
 import { useUniwind } from 'uniwind'
+import { AddGroupButton } from '@/components/add-group-button'
 import { HapticTab } from '@/components/haptic-tab'
-import { IconSymbol } from '@/components/ui/icon-symbol'
-import { useAuth } from '@/context/auth-context'
+import { Icon } from '@/components/ui/icon'
 import { queryKeys } from '@/query-keys'
 
 export default function TabLayout() {
@@ -14,7 +13,6 @@ export default function TabLayout() {
   const mutedColor = useThemeColor('muted')
   const backgroundColor = useThemeColor('background')
   const foregroundColor = useThemeColor('foreground')
-  const { signOut } = useAuth()
 
   // Prefetch posts
   useQuery(queryKeys.posts.get())
@@ -30,43 +28,41 @@ export default function TabLayout() {
         },
         headerStyle: {
           backgroundColor,
+          height: 120,
         },
         headerTintColor: foregroundColor,
         headerShown: true,
         tabBarButton: HapticTab,
-        headerRight: () => (
-          <Pressable onPress={signOut} className="mr-4">
-            <Text className="text-accent">Sign Out</Text>
-          </Pressable>
-        ),
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Groups',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.3.fill" color={color} />,
+          headerTitleAlign: 'left',
+          tabBarIcon: ({ color }) => <Icon size={20} name="users" color={color} />,
+          headerRight: () => <AddGroupButton />,
         }}
       />
       <Tabs.Screen
         name="notifications"
         options={{
           title: 'Notifications',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="bell.fill" color={color} />,
+          tabBarIcon: ({ color }) => <Icon size={20} name="bell" color={color} />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: 'Settings',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="gearshape.fill" color={color} />,
+          tabBarIcon: ({ color }) => <Icon size={20} name="settings" color={color} />,
         }}
       />
       <Tabs.Screen
         name="posts"
         options={{
           title: 'Posts',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="doc.text.fill" color={color} />,
+          tabBarIcon: ({ color }) => <Icon size={20} name="fileStack" color={color} />,
         }}
       />
     </Tabs>

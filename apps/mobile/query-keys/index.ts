@@ -1,8 +1,10 @@
 import type { UseQueryOptions } from '@tanstack/react-query'
 import { postsQueryKeys } from './posts'
+import { userQueryKeys } from './user'
 
 export const queryKeys = {
   posts: postsQueryKeys,
+  user: userQueryKeys,
 }
 
 // Extracts the 3rd type param (TData) which represents the data after `select` transformation

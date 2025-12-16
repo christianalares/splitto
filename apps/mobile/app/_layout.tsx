@@ -1,19 +1,19 @@
 import '@/global.css'
 
+import { ConvexAuthProvider } from '@convex-dev/auth/react'
 import { ConvexQueryClient } from '@convex-dev/react-query'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ConvexProvider, ConvexReactClient } from 'convex/react'
+import { ConvexReactClient, useConvexAuth } from 'convex/react'
 import { Stack } from 'expo-router'
+import * as SecureStore from 'expo-secure-store'
 import { StatusBar } from 'expo-status-bar'
 import { HeroUINativeProvider } from 'heroui-native'
 import { useEffect } from 'react'
-import { View } from 'react-native'
+import { Platform, View } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
-import { Uniwind, useUniwind } from 'uniwind'
 import 'react-native-random-uuid'
 import 'react-native-reanimated'
-
-import { AuthProvider, useAuth } from '@/context/auth-context'
+import { Uniwind, useUniwind } from 'uniwind'
 
 export const unstable_settings = {
   initialRouteName: 'index',
@@ -21,16 +21,25 @@ export const unstable_settings = {
 
 function RootRouter() {
   const { theme } = useUniwind()
-  const { isLoggedIn } = useAuth()
+  const { isAuthenticated, isLoading } = useConvexAuth()
+
+  // Don't render navigation until we know auth state
+  if (isLoading) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        {/* You can add a spinner or splash screen here */}
+      </View>
+    )
+  }
 
   return (
     <View className="flex-1 bg-background">
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Protected guard={isLoggedIn}>
+        <Stack.Protected guard={isAuthenticated}>
           <Stack.Screen name="(tabs)" />
         </Stack.Protected>
-        <Stack.Protected guard={!isLoggedIn}>
-          <Stack.Screen name="index" />
+        <Stack.Protected guard={!isAuthenticated}>
+          <Stack.Screen name="(groups)" />
         </Stack.Protected>
       </Stack>
       <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
@@ -38,11 +47,18 @@ function RootRouter() {
   )
 }
 
+const secureStorage = {
+  getItem: SecureStore.getItemAsync,
+  setItem: SecureStore.setItemAsync,
+  removeItem: SecureStore.deleteItemAsync,
+}
+
 const convex = new ConvexReactClient(process.env.EXPO_PUBLIC_CONVEX_URL!, {
   unsavedChangesWarning: false,
 })
 
 const convexQueryClient = new ConvexQueryClient(convex)
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -61,13 +77,14 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <HeroUINativeProvider>
-        <ConvexProvider client={convex}>
+        <ConvexAuthProvider
+          client={convex}
+          storage={Platform.OS === 'android' || Platform.OS === 'ios' ? secureStorage : undefined}
+        >
           <QueryClientProvider client={queryClient}>
-            <AuthProvider>
-              <RootRouter />
-            </AuthProvider>
+            <RootRouter />
           </QueryClientProvider>
-        </ConvexProvider>
+        </ConvexAuthProvider>
       </HeroUINativeProvider>
     </GestureHandlerRootView>
   )

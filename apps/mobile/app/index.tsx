@@ -1,14 +1,27 @@
-import { useRouter } from 'expo-router'
+import { useAuthActions } from '@convex-dev/auth/react'
+import { makeRedirectUri } from 'expo-auth-session'
+import { openAuthSessionAsync } from 'expo-web-browser'
 import { Pressable, Text, View } from 'react-native'
-import { useAuth } from '@/context/auth-context'
+
+const redirectTo = makeRedirectUri()
 
 export default function LandingScreen() {
-  const router = useRouter()
-  const { signIn } = useAuth()
+  const { signIn } = useAuthActions()
 
-  const handleSignIn = () => {
-    signIn()
-    router.replace('/(tabs)')
+  const handleSignIn = async () => {
+    const { redirect } = await signIn('google', { redirectTo })
+
+    if (!redirect) {
+      return
+    }
+
+    const result = await openAuthSessionAsync(redirect.toString(), redirectTo)
+
+    if (result.type === 'success') {
+      const code = new URL(result.url).searchParams.get('code')!
+
+      await signIn('google', { code })
+    }
   }
 
   return (
@@ -16,12 +29,14 @@ export default function LandingScreen() {
       <Text className="text-3xl font-bold text-foreground mb-8">Welcome</Text>
 
       <View className="w-full gap-4">
-        <Pressable className="bg-accent p-4 rounded-lg" onPress={handleSignIn}>
-          <Text className="text-white text-center font-semibold">Sign In</Text>
-        </Pressable>
-
-        <Pressable className="border border-accent p-4 rounded-lg" onPress={handleSignIn}>
-          <Text className="text-accent text-center font-semibold">Sign Up</Text>
+        <Pressable
+          className="bg-accent p-4 rounded-lg"
+          onPress={() => {
+            console.log('logging ing')
+            handleSignIn()
+          }}
+        >
+          <Text className="text-white text-center font-semibold">Sign In with Google</Text>
         </Pressable>
       </View>
     </View>
