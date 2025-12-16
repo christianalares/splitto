@@ -8,28 +8,28 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		247458B114D371924B13DBE1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7CC6F8135CB74A5FDE39B7EB /* PrivacyInfo.xcprivacy */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		982FC9626775F9A418A58560 /* libPods-apiroutes.a in Frameworks */ = {isa = PBXBuildFile; fileRef = ADC62D14097FFE45B152E41D /* libPods-apiroutes.a */; };
+		4F373A59C69750365D7B0E30 /* libPods-apiroutes.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F7F7D6DA8BC084CE9DB98202 /* libPods-apiroutes.a */; };
+		7C0D468379DAA633251D9CEF /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC5DFD3C12DF7F9369F35043 /* ExpoModulesProvider.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		E261B188C5B581090A33BA37 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CA2415B744F6FF150C4A6E /* ExpoModulesProvider.swift */; };
+		D5EF034289C92F3D1D1E86B9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F4E327833C9FD1E92E909E8C /* PrivacyInfo.xcprivacy */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0DF064A146B377725FA20279 /* Pods-apiroutes.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-apiroutes.debug.xcconfig"; path = "Target Support Files/Pods-apiroutes/Pods-apiroutes.debug.xcconfig"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* apiroutes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = apiroutes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = apiroutes/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = apiroutes/Info.plist; sourceTree = "<group>"; };
-		3265998BFD1071681AA571F3 /* Pods-apiroutes.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-apiroutes.release.xcconfig"; path = "Target Support Files/Pods-apiroutes/Pods-apiroutes.release.xcconfig"; sourceTree = "<group>"; };
-		71CA2415B744F6FF150C4A6E /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-apiroutes/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		7CC6F8135CB74A5FDE39B7EB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = apiroutes/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8CB1FF31FA30FAAD005083DB /* Pods-apiroutes.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-apiroutes.debug.xcconfig"; path = "Target Support Files/Pods-apiroutes/Pods-apiroutes.debug.xcconfig"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = apiroutes/SplashScreen.storyboard; sourceTree = "<group>"; };
-		ADC62D14097FFE45B152E41D /* libPods-apiroutes.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-apiroutes.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC5DFD3C12DF7F9369F35043 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-apiroutes/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
+		C7CEFEC4B2675203A139B8FE /* Pods-apiroutes.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-apiroutes.release.xcconfig"; path = "Target Support Files/Pods-apiroutes/Pods-apiroutes.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = apiroutes/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* apiroutes-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "apiroutes-Bridging-Header.h"; path = "apiroutes/apiroutes-Bridging-Header.h"; sourceTree = "<group>"; };
+		F4E327833C9FD1E92E909E8C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = apiroutes/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F7F7D6DA8BC084CE9DB98202 /* libPods-apiroutes.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-apiroutes.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,7 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				982FC9626775F9A418A58560 /* libPods-apiroutes.a in Frameworks */,
+				4F373A59C69750365D7B0E30 /* libPods-apiroutes.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -53,7 +53,7 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				7CC6F8135CB74A5FDE39B7EB /* PrivacyInfo.xcprivacy */,
+				F4E327833C9FD1E92E909E8C /* PrivacyInfo.xcprivacy */,
 			);
 			name = apiroutes;
 			sourceTree = "<group>";
@@ -62,16 +62,24 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				ADC62D14097FFE45B152E41D /* libPods-apiroutes.a */,
+				F7F7D6DA8BC084CE9DB98202 /* libPods-apiroutes.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		3A875F3680A430B4AEA3F9F4 /* Pods */ = {
+		413C691DCB5B27C56A205B93 /* apiroutes */ = {
 			isa = PBXGroup;
 			children = (
-				0DF064A146B377725FA20279 /* Pods-apiroutes.debug.xcconfig */,
-				3265998BFD1071681AA571F3 /* Pods-apiroutes.release.xcconfig */,
+				AC5DFD3C12DF7F9369F35043 /* ExpoModulesProvider.swift */,
+			);
+			name = apiroutes;
+			sourceTree = "<group>";
+		};
+		47BC7BBC355C14378C27A22A /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				8CB1FF31FA30FAAD005083DB /* Pods-apiroutes.debug.xcconfig */,
+				C7CEFEC4B2675203A139B8FE /* Pods-apiroutes.release.xcconfig */,
 			);
 			name = Pods;
 			path = Pods;
@@ -91,8 +99,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				3A875F3680A430B4AEA3F9F4 /* Pods */,
-				F4B7B711B8DD3A78F4E38F6F /* ExpoModulesProviders */,
+				47BC7BBC355C14378C27A22A /* Pods */,
+				AB769E077F84B1F1B58DE966 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -107,12 +115,12 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		A24B0A709BD991F03A5AA619 /* apiroutes */ = {
+		AB769E077F84B1F1B58DE966 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				71CA2415B744F6FF150C4A6E /* ExpoModulesProvider.swift */,
+				413C691DCB5B27C56A205B93 /* apiroutes */,
 			);
-			name = apiroutes;
+			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -124,14 +132,6 @@
 			path = apiroutes/Supporting;
 			sourceTree = "<group>";
 		};
-		F4B7B711B8DD3A78F4E38F6F /* ExpoModulesProviders */ = {
-			isa = PBXGroup;
-			children = (
-				A24B0A709BD991F03A5AA619 /* apiroutes */,
-			);
-			name = ExpoModulesProviders;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -140,13 +140,13 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "apiroutes" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				27EFAFB90E53BA6B7906990F /* [Expo] Configure project */,
+				E62E4B46B4F8EF74E4F72C6F /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				49CAF912E29CA1A12EF59753 /* [CP] Embed Pods Frameworks */,
+				12757E9B783E200C66BAC56A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -196,7 +196,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				247458B114D371924B13DBE1 /* PrivacyInfo.xcprivacy in Resources */,
+				D5EF034289C92F3D1D1E86B9 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,31 +242,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		27EFAFB90E53BA6B7906990F /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/.xcode.env",
-				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/apiroutes/apiroutes.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-apiroutes/expo-configure-project.sh",
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-apiroutes/ExpoModulesProvider.swift",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-apiroutes/expo-configure-project.sh\"\n";
-		};
-		49CAF912E29CA1A12EF59753 /* [CP] Embed Pods Frameworks */ = {
+		12757E9B783E200C66BAC56A /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -320,6 +296,30 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-apiroutes/Pods-apiroutes-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		E62E4B46B4F8EF74E4F72C6F /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/apiroutes/apiroutes.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-apiroutes/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-apiroutes/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-apiroutes/expo-configure-project.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -328,7 +328,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				E261B188C5B581090A33BA37 /* ExpoModulesProvider.swift in Sources */,
+				7C0D468379DAA633251D9CEF /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -337,7 +337,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0DF064A146B377725FA20279 /* Pods-apiroutes.debug.xcconfig */;
+			baseConfigurationReference = 8CB1FF31FA30FAAD005083DB /* Pods-apiroutes.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -373,7 +373,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3265998BFD1071681AA571F3 /* Pods-apiroutes.release.xcconfig */;
+			baseConfigurationReference = C7CEFEC4B2675203A139B8FE /* Pods-apiroutes.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
