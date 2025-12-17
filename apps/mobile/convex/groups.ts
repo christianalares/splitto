@@ -1,6 +1,68 @@
 import { getAuthUserId } from '@convex-dev/auth/server'
 import { v } from 'convex/values'
-import { mutation, query } from './_generated/server'
+import type { Doc } from './_generated/dataModel'
+import { mutation, type QueryCtx, query } from './_generated/server'
+
+async function fetchGroupWithMembers(ctx: QueryCtx, group: Doc<'groups'>) {
+  const imageUrl = group.imageStorageId ? await ctx.storage.getUrl(group.imageStorageId) : null
+
+  const memberRecords = await ctx.db
+    .query('groupMembers')
+    .withIndex('by_groupId', (q) => q.eq('groupId', group._id))
+    .collect()
+
+  const members = await Promise.all(
+    memberRecords.map(async (member) => {
+      const user = await ctx.db.get(member.userId)
+
+      if (!user) {
+        return null
+      }
+
+      return {
+        id: user._id,
+        name: user.name ?? '',
+        image: user.image,
+        role: member.role,
+      }
+    }),
+  )
+
+  return {
+    ...group,
+    imageUrl,
+    members: members.filter((m) => m !== null),
+  }
+}
+
+export const getGroup = query({
+  args: {
+    groupId: v.id('groups'),
+  },
+  handler: async (ctx, args) => {
+    const userId = await getAuthUserId(ctx)
+
+    if (!userId) {
+      throw new Error('Not authenticated')
+    }
+
+    const group = await ctx.db.get(args.groupId)
+
+    if (!group) {
+      throw new Error('Group not found')
+    }
+
+    const groupWithMembers = await fetchGroupWithMembers(ctx, group)
+
+    const isMember = groupWithMembers.members.some((m) => m.id === userId)
+
+    if (!isMember) {
+      throw new Error('Not a member of this group')
+    }
+
+    return groupWithMembers
+  },
+})
 
 export const getGroups = query({
   args: {
@@ -21,17 +83,16 @@ export const getGroups = query({
       .order('asc')
       .collect()
 
-    // Fetch each group with its image URL
+    // Fetch each group with its image URL and members
     const groups = await Promise.all(
       memberships.map(async (membership) => {
         const group = await ctx.db.get(membership.groupId)
-        if (!group) return null
 
-        const imageUrl = group.imageStorageId
-          ? await ctx.storage.getUrl(group.imageStorageId)
-          : null
+        if (!group) {
+          return null
+        }
 
-        return { ...group, imageUrl }
+        return fetchGroupWithMembers(ctx, group)
       }),
     )
 

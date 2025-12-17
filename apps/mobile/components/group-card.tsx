@@ -1,6 +1,7 @@
 import { Avatar, Card, Chip, cn, PressableFeedback } from 'heroui-native'
-import { Image, View } from 'react-native'
+import { Image, Text, View } from 'react-native'
 import type { QueryResults } from '@/query-keys'
+import { getUserInitials } from '@/utils'
 
 type GroupCardProps = {
   group: QueryResults['groups']['get'][number]
@@ -16,14 +17,13 @@ export const GroupCard = ({ group, index }: GroupCardProps) => {
         <View className="gap-4">
           <Card.Header>
             <View className="flex flex-row items-center gap-4">
-              <Image
-                source={{
-                  uri:
-                    group.imageUrl ??
-                    'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/demo1.jpg',
-                }}
-                className="size-12 rounded-xl"
-              />
+              {group.imageUrl ? (
+                <Image source={{ uri: group.imageUrl }} className="size-12 rounded-xl" />
+              ) : (
+                <View className="size-12 rounded-xl bg-accent-soft items-center justify-center">
+                  <Text className="text-xl">❤️</Text>
+                </View>
+              )}
 
               <Card.Title>{group.name}</Card.Title>
             </View>
@@ -32,28 +32,7 @@ export const GroupCard = ({ group, index }: GroupCardProps) => {
           <Card.Footer className="flex-row items-center gap-2">
             <View className="flex flex-row justify-between flex-1 items-center">
               <View className="flex-row">
-                {[
-                  {
-                    id: 1,
-                    image: 'https://img.heroui.chat/image/avatar?w=400&h=400&u=3',
-                    name: 'John Doe',
-                  },
-                  {
-                    id: 2,
-                    image: 'https://img.heroui.chat/image/avatar?w=400&h=400&u=5',
-                    name: 'Kate Wilson',
-                  },
-                  {
-                    id: 3,
-                    image: 'https://img.heroui.chat/image/avatar?w=400&h=400&u=20',
-                    name: 'Emily Chen',
-                  },
-                  {
-                    id: 4,
-                    image: 'https://img.heroui.chat/image/avatar?w=400&h=400&u=23',
-                    name: 'Michael Brown',
-                  },
-                ].map((user, index) => (
+                {group.members.map((user, index) => (
                   <Avatar
                     key={user.id}
                     className={cn('border-background border-2 size-8', index !== 0 && '-ml-2')}
@@ -66,10 +45,7 @@ export const GroupCard = ({ group, index }: GroupCardProps) => {
                         text: 'text-warning-foreground',
                       }}
                     >
-                      {user.name
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')}
+                      {getUserInitials(user.name)}
                     </Avatar.Fallback>
                   </Avatar>
                 ))}
