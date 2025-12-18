@@ -9,8 +9,9 @@ export default function GroupsLayout() {
       <Stack.Screen
         name="index"
         options={{
-          title: 'Home',
-          headerShown: false,
+          title: 'Groups',
+          headerShown: true,
+          headerTitleAlign: 'left',
         }}
       />
       <Stack.Screen

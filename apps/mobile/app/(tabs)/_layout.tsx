@@ -20,18 +20,18 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: accentColor,
-        tabBarInactiveTintColor: mutedColor,
-        tabBarStyle: {
-          backgroundColor,
-          borderTopColor: theme === 'dark' ? '#333' : '#e5e5e5',
-        },
-        headerStyle: {
-          backgroundColor,
-          height: 120,
-        },
-        headerTintColor: foregroundColor,
-        headerShown: true,
+        // tabBarActiveTintColor: accentColor,
+        // tabBarInactiveTintColor: mutedColor,
+        // tabBarStyle: {
+        //   backgroundColor,
+        //   borderTopColor: theme === 'dark' ? '#333' : '#e5e5e5',
+        // },
+        // headerStyle: {
+        //   backgroundColor,
+        //   height: 120,
+        // },
+        // headerTintColor: foregroundColor,
+        headerShown: false,
         tabBarButton: HapticTab,
       }}
     >
@@ -39,9 +39,11 @@ export default function TabLayout() {
         name="(groups)"
         options={{
           title: 'Groups',
-          headerTitleAlign: 'left',
+          headerShown: false,
+          // headerTitle: 'Groups',
+          // headerTitleAlign: 'left',
           tabBarIcon: ({ color }) => <Icon size={20} name="users" color={color} />,
-          headerRight: () => <AddGroupButton />,
+          // headerRight: () => <AddGroupButton />,
         }}
       />
       <Tabs.Screen

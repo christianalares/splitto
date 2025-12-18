@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router'
 import { Avatar, Card, Chip, cn, PressableFeedback } from 'heroui-native'
 import { Image, Text, View } from 'react-native'
 import type { QueryResults } from '@/query-keys'
@@ -9,10 +10,18 @@ type GroupCardProps = {
 }
 
 export const GroupCard = ({ group, index }: GroupCardProps) => {
+  const router = useRouter()
   const isPlus = index % 2 === 0
 
+  const handlePress = () => {
+    router.push({
+      pathname: '/groups/[groupId]',
+      params: { groupId: group._id, name: group.name },
+    })
+  }
+
   return (
-    <PressableFeedback className="flex-1 rounded-3xl">
+    <PressableFeedback className="flex-1 rounded-3xl" onPress={handlePress}>
       <Card className="flex-1">
         <View className="gap-4">
           <Card.Header>

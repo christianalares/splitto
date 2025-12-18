@@ -29,13 +29,7 @@ export default function LandingScreen() {
       <Text className="text-3xl font-bold text-foreground mb-8">Welcome</Text>
 
       <View className="w-full gap-4">
-        <Pressable
-          className="bg-accent p-4 rounded-lg"
-          onPress={() => {
-            console.log('logging ing')
-            handleSignIn()
-          }}
-        >
+        <Pressable className="bg-accent p-4 rounded-lg" onPress={handleSignIn}>
           <Text className="text-white text-center font-semibold">Sign In with Google</Text>
         </Pressable>
       </View>
