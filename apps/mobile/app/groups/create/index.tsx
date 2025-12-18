@@ -22,7 +22,7 @@ const CreateGroupScreen = () => {
     mutationFn: useConvexMutation(api.groups.createGroup),
     onSuccess: (groupId) => {
       // Navigate to upload image step with the new groupId
-      router.push(`/(tabs)/(groups)/create-group/upload-image?groupId=${groupId}`)
+      router.push(`/groups/create/upload-image?groupId=${groupId}`)
     },
   })
 

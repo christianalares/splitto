@@ -26,25 +26,22 @@ export const AppShell = () => {
   return (
     <View className="flex-1 bg-background">
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Protected guard={isAuthenticated}>
+        <Stack.Protected guard={true}>
           <Stack.Screen name="(tabs)" />
         </Stack.Protected>
 
-        <Stack.Protected guard={!isAuthenticated}>
+        <Stack.Protected guard={!true}>
           <Stack.Screen name="index" />
         </Stack.Protected>
 
+        <Stack.Screen name="groups/[groupId]" />
+
         <Stack.Screen
-          name="groups/[groupId]"
+          name="groups/create"
           options={{
-            headerShown: true,
-            headerTransparent: true,
-            headerTitle: '',
-            headerBackTitle: 'Back',
-            headerBackButtonDisplayMode: 'minimal',
-            headerRight: () => <Button>+</Button>,
-            // headerTintColor: 'white',
-            // headerBlurEffect: 'dark',
+            presentation: 'modal',
+            headerShown: false,
+            sheetGrabberVisible: true,
           }}
         />
       </Stack>

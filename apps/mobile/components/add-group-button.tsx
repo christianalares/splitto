@@ -6,7 +6,7 @@ import { Icon } from './ui/icon'
 export const AddGroupButton = () => {
   return (
     <View className="flex-row gap-2 mr-4">
-      <Button isIconOnly size="sm" onPress={() => router.push('/(tabs)/(groups)/create-group')}>
+      <Button isIconOnly size="sm" onPress={() => router.push('/groups/create')}>
         <Icon name="plus" size={16} className="text-background" />
       </Button>
     </View>

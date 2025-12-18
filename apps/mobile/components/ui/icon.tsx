@@ -1,5 +1,6 @@
 import {
   Bell,
+  ChevronLeft,
   ChevronRight,
   FileStack,
   ImagePlus,
@@ -19,6 +20,7 @@ const icons = {
   users: withUniwind(Users),
   fileStack: withUniwind(FileStack),
   chevronRight: withUniwind(ChevronRight),
+  chevronLeft: withUniwind(ChevronLeft),
   tendingDown: withUniwind(TrendingDown),
   tendingUp: withUniwind(TrendingUp),
   imagePlus: withUniwind(ImagePlus),

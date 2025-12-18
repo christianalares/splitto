@@ -3,6 +3,7 @@ import { colorKit, useThemeColor } from 'heroui-native'
 import type { PropsWithChildren, ReactElement } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import Animated, {
+  type AnimatedRef,
   interpolate,
   useAnimatedRef,
   useAnimatedStyle,
@@ -16,10 +17,17 @@ const StyleAnimatedView = withUniwind(Animated.View)
 type Props = PropsWithChildren<{
   headerImage: ReactElement
   scrollEnabled?: boolean
+  scrollRef?: AnimatedRef<Animated.ScrollView>
 }>
 
-export default function ParallaxScrollView({ children, headerImage, scrollEnabled }: Props) {
-  const scrollRef = useAnimatedRef<Animated.ScrollView>()
+export default function ParallaxScrollView({
+  children,
+  headerImage,
+  scrollEnabled,
+  scrollRef: externalScrollRef,
+}: Props) {
+  const internalScrollRef = useAnimatedRef<Animated.ScrollView>()
+  const scrollRef = externalScrollRef ?? internalScrollRef
   const scrollOffset = useScrollOffset(scrollRef)
 
   const insets = useSafeAreaInsets()

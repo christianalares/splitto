@@ -31,7 +31,6 @@ const uploadImage = async ({ uploadUrl, blob }: { uploadUrl: string; blob: Blob 
 export default function UploadImageScreen() {
   const { groupId } = useLocalSearchParams<{ groupId: Id<'groups'> }>()
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
-  // const [isUploading, setIsUploading] = useState(false)
 
   const generateUploadUrlMutation = useMutation({
     mutationFn: useConvexMutation(api.upload.generateUploadUrl),
@@ -77,7 +76,7 @@ export default function UploadImageScreen() {
                   { groupId, storageId },
                   {
                     onSuccess: () => {
-                      router.replace('/(tabs)/(groups)')
+                      router.replace('/(tabs)/groups')
                     },
                   },
                 )
@@ -118,7 +117,7 @@ export default function UploadImageScreen() {
       <Button
         variant="ghost"
         onPress={() => {
-          router.replace('/(tabs)/(groups)')
+          router.replace('/(tabs)/groups')
         }}
         className="mt-2"
         isDisabled={isUploading}

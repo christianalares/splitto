@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { Tabs } from 'expo-router'
+import { Label, Icon as NativeIcon, NativeTabs } from 'expo-router/unstable-native-tabs'
 import { useThemeColor } from 'heroui-native'
 import { useUniwind } from 'uniwind'
-import { AddGroupButton } from '@/components/add-group-button'
 import { HapticTab } from '@/components/haptic-tab'
 import { Icon } from '@/components/ui/icon'
 import { queryKeys } from '@/query-keys'
@@ -17,33 +17,52 @@ export default function TabLayout() {
   // Prefetch posts
   useQuery(queryKeys.posts.get())
 
+  // return (
+  //   <NativeTabs>
+  //     <NativeTabs.Trigger name="groups">
+  //       <Label>Groups</Label>
+  //       <NativeIcon sf="house" />
+  //     </NativeTabs.Trigger>
+
+  //     <NativeTabs.Trigger name="notifications">
+  //       <Label>Notifications</Label>
+  //       <NativeIcon sf="bell" />
+  //     </NativeTabs.Trigger>
+
+  //     <NativeTabs.Trigger name="settings">
+  //       <Label>Settings</Label>
+  //       <NativeIcon sf="gear" />
+  //     </NativeTabs.Trigger>
+
+  //     <NativeTabs.Trigger name="posts">
+  //       <Label>Posts</Label>
+  //       <NativeIcon sf="doc" />
+  //     </NativeTabs.Trigger>
+  //   </NativeTabs>
+  // )
+
   return (
     <Tabs
       screenOptions={{
-        // tabBarActiveTintColor: accentColor,
-        // tabBarInactiveTintColor: mutedColor,
-        // tabBarStyle: {
-        //   backgroundColor,
-        //   borderTopColor: theme === 'dark' ? '#333' : '#e5e5e5',
-        // },
-        // headerStyle: {
-        //   backgroundColor,
-        //   height: 120,
-        // },
-        // headerTintColor: foregroundColor,
-        headerShown: false,
+        tabBarActiveTintColor: accentColor,
+        tabBarInactiveTintColor: mutedColor,
+        tabBarStyle: {
+          backgroundColor,
+          borderTopColor: theme === 'dark' ? '#333' : '#e5e5e5',
+        },
+        headerTintColor: foregroundColor,
+        headerShown: true,
+        headerStyle: { backgroundColor },
+        headerTitleAlign: 'left',
         tabBarButton: HapticTab,
       }}
     >
       <Tabs.Screen
-        name="(groups)"
+        name="index"
         options={{
           title: 'Groups',
-          headerShown: false,
-          // headerTitle: 'Groups',
-          // headerTitleAlign: 'left',
+          headerShown: false, // Nested Stack handles the header
           tabBarIcon: ({ color }) => <Icon size={20} name="users" color={color} />,
-          // headerRight: () => <AddGroupButton />,
         }}
       />
       <Tabs.Screen
