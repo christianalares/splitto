@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 import { Tabs } from 'expo-router'
-import { Label, Icon as NativeIcon, NativeTabs } from 'expo-router/unstable-native-tabs'
 import { useThemeColor } from 'heroui-native'
 import { useUniwind } from 'uniwind'
 import { HapticTab } from '@/components/haptic-tab'
@@ -16,30 +15,6 @@ export default function TabLayout() {
 
   // Prefetch posts
   useQuery(queryKeys.posts.get())
-
-  // return (
-  //   <NativeTabs>
-  //     <NativeTabs.Trigger name="groups">
-  //       <Label>Groups</Label>
-  //       <NativeIcon sf="house" />
-  //     </NativeTabs.Trigger>
-
-  //     <NativeTabs.Trigger name="notifications">
-  //       <Label>Notifications</Label>
-  //       <NativeIcon sf="bell" />
-  //     </NativeTabs.Trigger>
-
-  //     <NativeTabs.Trigger name="settings">
-  //       <Label>Settings</Label>
-  //       <NativeIcon sf="gear" />
-  //     </NativeTabs.Trigger>
-
-  //     <NativeTabs.Trigger name="posts">
-  //       <Label>Posts</Label>
-  //       <NativeIcon sf="doc" />
-  //     </NativeTabs.Trigger>
-  //   </NativeTabs>
-  // )
 
   return (
     <Tabs

@@ -76,7 +76,7 @@ export default function UploadImageScreen() {
                   { groupId, storageId },
                   {
                     onSuccess: () => {
-                      router.replace('/(tabs)/groups')
+                      router.replace('/groups/index')
                     },
                   },
                 )
@@ -117,7 +117,7 @@ export default function UploadImageScreen() {
       <Button
         variant="ghost"
         onPress={() => {
-          router.replace('/(tabs)/groups')
+          router.replace('/groups/index')
         }}
         className="mt-2"
         isDisabled={isUploading}

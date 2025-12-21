@@ -26,4 +26,25 @@ export default defineSchema({
   })
     .index('by_groupId', ['groupId'])
     .index('by_userId', ['userId']),
+
+  // Expenses
+  expenses: defineTable({
+    groupId: v.id('groups'),
+    userId: v.id('users'),
+    amount: v.number(),
+    description: v.string(),
+    expenseDate: v.number(),
+  })
+    .index('by_groupId', ['groupId'])
+    .index('by_userId', ['userId']),
+
+  // Expense Splits (who owes what for each expense)
+  expenseSplits: defineTable({
+    expenseId: v.id('expenses'),
+    groupId: v.id('groups'), // denormalized for easier balance queries
+    userId: v.id('users'),
+    amount: v.number(),
+  })
+    .index('by_expenseId', ['expenseId'])
+    .index('by_groupId_userId', ['groupId', 'userId']),
 })

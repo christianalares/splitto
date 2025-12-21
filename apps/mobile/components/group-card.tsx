@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router'
-import { Avatar, Card, Chip, cn, PressableFeedback } from 'heroui-native'
+import { Card, Chip, cn, PressableFeedback } from 'heroui-native'
 import { Image, Text, View } from 'react-native'
 import type { QueryResults } from '@/query-keys'
-import { getUserInitials } from '@/utils'
+import { UserAvatar } from './ui/user-avatar'
 
 type GroupCardProps = {
   group: QueryResults['groups']['get'][number]
@@ -42,21 +42,12 @@ export const GroupCard = ({ group, index }: GroupCardProps) => {
             <View className="flex flex-row justify-between flex-1 items-center">
               <View className="flex-row">
                 {group.members.map((user, index) => (
-                  <Avatar
+                  <UserAvatar
                     key={user.id}
-                    className={cn('border-background border-2 size-8', index !== 0 && '-ml-2')}
-                    alt={user.name}
-                  >
-                    <Avatar.Image source={{ uri: user.image }} />
-                    <Avatar.Fallback
-                      classNames={{
-                        container: 'bg-warning',
-                        text: 'text-warning-foreground',
-                      }}
-                    >
-                      {getUserInitials(user.name)}
-                    </Avatar.Fallback>
-                  </Avatar>
+                    name={user.name}
+                    image={user.image}
+                    className={cn('size-8', index !== 0 && '-ml-2')}
+                  />
                 ))}
               </View>
 

@@ -2,8 +2,9 @@ import { useQuery } from '@tanstack/react-query'
 import { Image as ExpoImage } from 'expo-image'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { Button, Chip, useThemeColor } from 'heroui-native'
+import { Button, Chip, Tabs, useThemeColor } from 'heroui-native'
 import type React from 'react'
+import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Animated, {
   type AnimatedRef,
@@ -21,7 +22,7 @@ import { type QueryResults, queryKeys } from '@/query-keys'
 
 const Image = withUniwind(ExpoImage)
 
-const HeaderContent = ({ group }: { group: QueryResults['groups']['getById'] }) => {
+const HeaderContent = ({ group: _group }: { group: QueryResults['groups']['getById'] }) => {
   const isPlus = false
 
   return (
@@ -81,7 +82,8 @@ const GroupDetalsWrapper = ({ children, group, scrollRef }: WrapperProps) => {
 
 export default function GroupDetailScreen() {
   const router = useRouter()
-  const { groupId, name } = useLocalSearchParams<{ groupId: Id<'groups'>; name: string }>()
+  const [activeTab, setActiveTab] = useState('expenses')
+  const { groupId } = useLocalSearchParams<{ groupId: Id<'groups'>; name: string }>()
   const scrollRef = useAnimatedRef<Animated.ScrollView>()
   const scrollOffset = useScrollOffset(scrollRef)
 
@@ -103,6 +105,17 @@ export default function GroupDetailScreen() {
             <Icon name="chevronLeft" className="text-foreground" />
           </Button>
         </Animated.View>
+
+        <Button
+          isIconOnly
+          onPress={() => {
+            router.push(`/groups/${groupId}/create-expense`)
+          }}
+          size="sm"
+          variant="primary"
+        >
+          <Icon name="plus" className="text-white" />
+        </Button>
       </Header>
 
       <View className="flex-1 bg-background">
@@ -117,7 +130,36 @@ export default function GroupDetailScreen() {
           >
             {group.name}
           </Text>
-          <Text className="text-base text-muted-foreground mb-4">Group ID: {groupId}</Text>
+
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-4">
+            <Tabs.List>
+              <Tabs.Indicator />
+
+              <Tabs.Trigger value="expenses">
+                <Tabs.Label>Expenses</Tabs.Label>
+              </Tabs.Trigger>
+
+              <Tabs.Trigger value="balance">
+                <Tabs.Label>Balance</Tabs.Label>
+              </Tabs.Trigger>
+
+              <Tabs.Trigger value="payments">
+                <Tabs.Label>Payments</Tabs.Label>
+              </Tabs.Trigger>
+            </Tabs.List>
+
+            <Tabs.Content value="expenses">
+              <Text>Expenses</Text>
+            </Tabs.Content>
+
+            <Tabs.Content value="balance">
+              <Text>Balance</Text>
+            </Tabs.Content>
+
+            <Tabs.Content value="payments">
+              <Text>Payments</Text>
+            </Tabs.Content>
+          </Tabs>
 
           {/* Lorem sections for testing scroll */}
           <View className="gap-4">

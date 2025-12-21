@@ -21,11 +21,16 @@ export const Header = ({ children, blurred = true }: Props) => {
   const totalHeight = insets.top + HEADER_HEIGHT + FADE_HEIGHT
 
   return (
-    <View className="absolute top-0 left-0 right-0 z-10" style={{ height: totalHeight }}>
+    <View
+      className="absolute top-0 left-0 right-0 z-10"
+      style={{ height: totalHeight }}
+      pointerEvents="box-none"
+    >
       {/* Masked blur that fades out */}
       {blurred && (
         <MaskedView
           style={StyleSheet.absoluteFill}
+          pointerEvents="none"
           maskElement={
             <View className="flex-1">
               <View style={{ height: insets.top + HEADER_HEIGHT, backgroundColor: 'black' }} />
@@ -45,6 +50,7 @@ export const Header = ({ children, blurred = true }: Props) => {
       <View
         className="absolute left-0 right-0 flex-row items-center justify-between px-4"
         style={{ top: insets.top, height: HEADER_HEIGHT }}
+        pointerEvents="box-none"
       >
         {children}
       </View>

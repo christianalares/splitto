@@ -6,10 +6,13 @@ import {
   ImagePlus,
   type LucideProps,
   Plus,
+  Scale,
+  Search,
   Settings,
   TrendingDown,
   TrendingUp,
   Users,
+  X,
 } from 'lucide-react-native'
 import { withUniwind } from 'uniwind'
 
@@ -24,6 +27,9 @@ const icons = {
   tendingDown: withUniwind(TrendingDown),
   tendingUp: withUniwind(TrendingUp),
   imagePlus: withUniwind(ImagePlus),
+  scale: withUniwind(Scale),
+  search: withUniwind(Search),
+  close: withUniwind(X),
 }
 
 export type IconName = keyof typeof icons
