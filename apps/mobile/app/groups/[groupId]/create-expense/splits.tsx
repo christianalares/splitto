@@ -12,6 +12,7 @@ import type { Id } from '@/convex/_generated/dataModel'
 import { type Currency, getCurrencyByCode } from '@/currencies'
 import { useZodForm } from '@/hooks/use-zod-form'
 import { type QueryResults, queryKeys } from '@/query-keys'
+import { distributeAmount } from '@/utils'
 
 const SplitsScreen = () => {
   const { groupId } = useLocalSearchParams<{
@@ -50,11 +51,13 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
 
   const amount = Number(amountString)
 
+  const distributedAmounts = distributeAmount(amount, group.members.length)
+
   const form = useZodForm(formSchema, {
     defaultValues: {
-      splits: group.members.map((member) => ({
+      splits: group.members.map((member, index) => ({
         userId: member.id,
-        amount: Number(amount) / group.members.length,
+        amount: distributedAmounts[index],
         isActive: true,
       })),
     },
@@ -70,11 +73,13 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
     name: 'splits',
   })
 
-  const currentSum = splitsWatched.map((item) => item.amount).reduce((acc, item) => acc + item, 0)
-
-  const isEvenDistribution = splitsWatched.every(
-    (item) => item.amount === amount / group.members.length,
-  )
+  const currentSum =
+    Math.round(
+      splitsWatched
+        .filter((split) => split.isActive)
+        .map((item) => (typeof item.amount === 'string' ? Number(item.amount) || 0 : item.amount))
+        .reduce((acc, item) => acc + item, 0) * 10,
+    ) / 10
 
   const selectedCurrency = getCurrencyByCode(currency)
 
@@ -126,19 +131,19 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
                     })}
                   >
                     <UserAvatar name={foundMember.name} image={foundMember.image} size="md" />
-                    <Text>{foundMember.name}</Text>
+                    <Text className="text-foreground">{foundMember.name}</Text>
                   </View>
 
                   <View className="flex-row items-center justify-end gap-2 flex-1">
                     <TextField className="flex-1" isDisabled={!item.isActive}>
                       <TextField.Input
                         className="w-30 h-8 self-end"
-                        value={item.amount.toString()}
+                        value={
+                          typeof item.amount === 'number' ? item.amount.toString() : item.amount
+                        }
                         placeholder="0.00"
                         inputMode="decimal"
-                        onChangeText={(text) =>
-                          splits.update(index, { ...item, amount: Number(text) })
-                        }
+                        onChangeText={(text) => splits.update(index, { ...item, amount: text })}
                       />
                     </TextField>
 
@@ -157,17 +162,20 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
 
         <ProgressBar min={currentSum} max={amount} className="my-4" />
 
-        {!isEvenDistribution && (
+        {currentSum !== amount && (
           <Animated.View entering={FadeIn} exiting={FadeOut}>
             <Button
               size="sm"
               variant="ghost"
               className="self-start"
               onPress={() => {
-                form.setValue(
-                  'splits',
-                  splitsWatched.map((item) => ({ ...item, amount: amount / group.members.length })),
-                )
+                const activeRows = splitsWatched.filter((item) => item.isActive)
+                const distributedAmounts = distributeAmount(amount, activeRows.length)
+
+                activeRows.forEach((item, activeIndex) => {
+                  const index = splitsWatched.findIndex((i) => i.userId === item.userId)
+                  splits.update(index, { ...item, amount: distributedAmounts[activeIndex] })
+                })
               }}
             >
               <Icon name="scale" size={16} className="text-foreground" />
@@ -196,7 +204,10 @@ const formSchema = z.object({
   splits: z.array(
     z.object({
       userId: z.string().transform((val) => val as Id<'users'>),
-      amount: z.number().min(0),
+      amount: z.union([z.string(), z.number()]).transform((val) => {
+        const num = typeof val === 'string' ? Number(val) : val
+        return Number.isNaN(num) ? 0 : num
+      }),
       isActive: z.boolean(),
     }),
   ),

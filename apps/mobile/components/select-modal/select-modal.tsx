@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics'
 import { Button, type ButtonVariant, cn, Select, TextField } from 'heroui-native'
 import { useState } from 'react'
-import { Platform, Text, View } from 'react-native'
+import { Keyboard, Platform, Text, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import Animated, { Easing, SlideInDown } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -80,6 +80,8 @@ export const SelectModal = ({
           size="sm"
           className={cn(triggerClassName)}
           onPress={() => {
+            Keyboard.dismiss()
+
             if (Platform.OS === 'android') {
               return
             }
