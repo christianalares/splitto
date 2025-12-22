@@ -208,3 +208,12 @@ export const deleteExpense = mutation({
     await ctx.db.delete(args.expenseId)
   },
 })
+
+export const getExpenseById = query({
+  args: {
+    expenseId: v.id('expenses'),
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db.get(args.expenseId)
+  },
+})

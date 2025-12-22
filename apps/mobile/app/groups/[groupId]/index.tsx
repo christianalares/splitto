@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Image as ExpoImage } from 'expo-image'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { Button, Card, Chip, Tabs, useThemeColor } from 'heroui-native'
+import { Button, Card, Chip, PressableFeedback, Tabs, useThemeColor } from 'heroui-native'
 import groupBy from 'lodash.groupby'
 import type React from 'react'
 import { useState } from 'react'
@@ -253,36 +253,45 @@ const ExpensesTab = ({ expenses }: ExpensesTabProps) => {
       }
       renderItem={({ item }) => {
         return (
-          <Card>
-            <Card.Header className="flex-row justify-between">
-              <View className="flex-row items-center gap-2">
-                <UserAvatar name={item.paidBy?.name ?? ''} image={item.paidBy?.image} size="sm" />
+          <PressableFeedback
+            className="rounded-3xl"
+            onPress={() =>
+              router.push({
+                pathname: '/expenses/[expenseId]',
+                params: {
+                  expenseId: item._id,
+                  expenseDescription: item.description,
+                },
+              })
+            }
+          >
+            <Card>
+              <Card.Header className="flex-row justify-between">
+                <View className="flex-row items-center gap-2">
+                  <UserAvatar name={item.paidBy?.name ?? ''} image={item.paidBy?.image} size="sm" />
 
-                <View className="flex-col">
-                  <Card.Title>{item.description}</Card.Title>
-                  <Text className="text-xs text-muted">
-                    {formatDate(new Date(item.expenseDate))}
-                  </Text>
+                  <View className="flex-col">
+                    <Card.Title>{item.description}</Card.Title>
+                    <Text className="text-xs text-muted">
+                      {formatDate(new Date(item.expenseDate))}
+                    </Text>
+                  </View>
                 </View>
-              </View>
 
-              <Chip color="default" size="lg">
-                {/* <Text>{getCurrencyByCode(item.currency as Currency['code'])?.emoji}</Text> */}
-                <Chip.Label className="text-muted">
-                  {formatCurrency(item.amount, item.currency)}
-                </Chip.Label>
-              </Chip>
-              {/* <Text className="text-xl text-muted">
-                {formatCurrency(item.amount, item.currency)}
-              </Text> */}
-            </Card.Header>
+                <Chip color="default" size="lg">
+                  <Chip.Label className="text-muted">
+                    {formatCurrency(item.amount, item.currency)}
+                  </Chip.Label>
+                </Chip>
+              </Card.Header>
 
-            <Card.Body>
-              <View className="mt-4">
-                <Text className="text-sm text-muted">{getPaidByText(item, user.id)}</Text>
-              </View>
-            </Card.Body>
-          </Card>
+              <Card.Body>
+                <View className="mt-4">
+                  <Text className="text-sm text-muted">{getPaidByText(item, user.id)}</Text>
+                </View>
+              </Card.Body>
+            </Card>
+          </PressableFeedback>
         )
       }}
       keyExtractor={(item) => item._id}

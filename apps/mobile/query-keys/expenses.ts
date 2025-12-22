@@ -9,6 +9,13 @@ const getExpensesByGroup = (groupId: Id<'groups'>) => {
   })
 }
 
+export const getExpenseById = (expenseId: Id<'expenses'>) => {
+  return queryOptions({
+    ...convexQuery(api.expenses.getExpenseById, { expenseId }),
+  })
+}
+
 export const expensesQueryKeys = {
   getByGroup: getExpensesByGroup,
+  getById: getExpenseById,
 }

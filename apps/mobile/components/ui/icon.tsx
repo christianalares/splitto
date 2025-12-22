@@ -2,6 +2,7 @@ import {
   Bell,
   ChevronLeft,
   ChevronRight,
+  Ellipsis,
   FileStack,
   ImagePlus,
   type LucideProps,
@@ -28,6 +29,7 @@ const icons = {
   search: withUniwind(Search),
   close: withUniwind(X),
   receipt: withUniwind(Receipt),
+  ellipsis: withUniwind(Ellipsis),
 }
 
 export type IconName = keyof typeof icons
