@@ -80,7 +80,7 @@ export default function GroupsScreen() {
           gap: 16,
         }}
         className="flex-1"
-        renderItem={({ item, index }) => <GroupCard group={item} index={index} />}
+        renderItem={({ item }) => <GroupCard group={item} />}
       />
     </View>
   )

@@ -1,3 +1,5 @@
+import type { Id } from './convex/_generated/dataModel'
+
 export const getUserInitials = (name: string) => {
   const chunks = name.split(' ')
 
@@ -9,37 +11,51 @@ export const getUserInitials = (name: string) => {
 }
 
 /**
- * Distributes an amount evenly among a number of people, handling rounding
+ * Distributes an amount evenly among users, handling rounding
  * so that the sum equals exactly the total amount.
  *
- * @param totalAmount - The total amount to distribute
- * @param numberOfPeople - Number of people to split among
- * @param decimalPlaces - Number of decimal places (default: 2 for cents)
- * @param creatorIndex - Optional index of the person who should receive extra cents first (default: 0)
- * @returns Array of amounts that sum exactly to totalAmount
+ * @param params.amount - The total amount to distribute
+ * @param params.userIds - Array of user IDs to split among
+ * @param params.priorityUserId - Optional userId of the person who should receive extra cents first
+ * @param params.decimalPlaces - Number of decimal places (default: 1)
+ * @returns Array of amounts that sum exactly to totalAmount, in the same order as userIds
  *
  * @example
- * distributeAmount(100, 3) // [33.34, 33.33, 33.33]
- * distributeAmount(100, 3, 2, 2) // [33.33, 33.33, 33.34] - creator is last
+ * distributeAmount({ amount: 100, userIds: ['a', 'b', 'c'] })
+ * // [33.4, 33.3, 33.3]
+ *
+ * distributeAmount({ amount: 100, userIds: ['a', 'b', 'c'], priorityUserId: 'c' })
+ * // [33.3, 33.3, 33.4] - user 'c' gets the extra amount
  */
-export const distributeAmount = (
-  totalAmount: number,
-  numberOfPeople: number,
+export const distributeAmount = ({
+  amount,
+  userIds,
+  priorityUserId,
   decimalPlaces = 1,
-  creatorIndex = 0,
-): number[] => {
+}: {
+  amount: number
+  userIds: Id<'users'>[]
+  priorityUserId?: Id<'users'>
+  decimalPlaces?: number
+}): number[] => {
+  const numberOfPeople = userIds.length
+
   if (numberOfPeople === 0) {
     return []
   }
 
   if (numberOfPeople === 1) {
-    return [totalAmount]
+    return [amount]
   }
+
+  // Find the index of the priority user, default to 0 if not found
+  const priorityIndex = priorityUserId ? userIds.indexOf(priorityUserId) : -1
+  const startIndex = priorityIndex >= 0 ? priorityIndex : 0
 
   const multiplier = 10 ** decimalPlaces
 
   // Convert to integer cents to avoid floating point issues
-  const totalCents = Math.round(totalAmount * multiplier)
+  const totalCents = Math.round(amount * multiplier)
 
   // Calculate base amount per person (floor)
   const baseCents = Math.floor(totalCents / numberOfPeople)
@@ -50,13 +66,25 @@ export const distributeAmount = (
   // Create array of amounts
   const amounts = new Array(numberOfPeople).fill(baseCents)
 
-  // Distribute the remainder, prioritizing the creator
+  // Distribute the remainder, prioritizing the specified user
   for (let i = 0; i < remainderCents; i++) {
-    // Start from creator index and wrap around
-    const targetIndex = (creatorIndex + i) % numberOfPeople
+    // Start from priority index and wrap around
+    const targetIndex = (startIndex + i) % numberOfPeople
     amounts[targetIndex] += 1
   }
 
   // Convert back from cents to currency
   return amounts.map((cents) => cents / multiplier)
+}
+
+export const formatCurrency = (amount: number, currency: string) => {
+  return new Intl.NumberFormat('sv-SE', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 0,
+  }).format(amount)
+}
+
+export const formatDate = (date: Date) => {
+  return date.toLocaleDateString('sv-SE')
 }

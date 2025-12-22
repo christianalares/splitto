@@ -96,7 +96,7 @@ export const ProgressBar = ({ min, max, className }: Props) => {
         onLayout={handleTextLayout}
       >
         <Text className="text-xs font-medium px-2 text-black">
-          {min}/{max}
+          {min} / {max}
         </Text>
       </Animated.View>
     </View>

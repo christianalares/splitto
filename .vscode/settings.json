@@ -30,7 +30,8 @@
     "backdropColorClassName",
     "backgroundColorClassName",
     "ListFooterComponentClassName",
-    "ListHeaderComponentClassName"
+    "ListHeaderComponentClassName",
+    "triggerClassName"
   ],
   "tailwindCSS.classFunctions": ["useResolveClassNames"],
   "prettier.enable": false,

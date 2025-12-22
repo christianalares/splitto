@@ -1,15 +1,23 @@
 import { BlurView } from 'expo-blur'
 import { cn, Select, useSelect } from 'heroui-native'
-import type { FC } from 'react'
 import { Platform, StyleSheet, Text, View } from 'react-native'
-import type { ModelOption } from './types'
 
-type Props = {
-  data: ModelOption
-  isDark?: boolean
+type BaseSelectItem = {
+  label: string
+  value: string
 }
 
-export const SelectItem: FC<Props> = ({ data, isDark = false }) => {
+type Props<TItem extends BaseSelectItem = BaseSelectItem> = {
+  data: TItem
+  isDark?: boolean
+  renderItem?: (item: TItem) => React.ReactNode
+}
+
+export const SelectItem = <TItem extends BaseSelectItem = BaseSelectItem>({
+  data,
+  isDark = false,
+  renderItem,
+}: Props<TItem>) => {
   const { value: selectedValue } = useSelect()
 
   const isSelected = selectedValue?.value === data.value
@@ -37,10 +45,13 @@ export const SelectItem: FC<Props> = ({ data, isDark = false }) => {
         </View>
       )}
       <View className="flex-row items-center gap-3 flex-1">
-        <Text className="text-2xl mr-3">{data.emoji}</Text>
-        <Text className={cn('text-lg font-medium flex-1', isDark ? 'text-white' : 'text-black')}>
-          {data.label}
-        </Text>
+        {renderItem ? (
+          renderItem(data)
+        ) : (
+          <Text className={cn('text-lg font-medium flex-1', isDark ? 'text-white' : 'text-black')}>
+            {data.label}
+          </Text>
+        )}
       </View>
       <Select.ItemIndicator
         className={cn(

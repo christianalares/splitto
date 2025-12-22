@@ -11,29 +11,35 @@ import { Icon } from '../ui/icon'
 import { SelectBlurBackdrop } from './select-blur-backdrop'
 import { SelectContentContainer } from './select-content-container'
 import { SelectItem } from './select-item'
-import type { ModelOption } from './types'
 
 const AnimatedScrollView = Animated.createAnimatedComponent(ScrollView)
 
-type Props = {
-  variant?: ButtonVariant
-  triggerClassName?: string
-  data: ModelOption[]
-  value: ModelOption
-  onChange: (model: ModelOption) => void
-  title: string
-  renderLabel?: (value: ModelOption) => React.ReactNode
+type BaseSelectItem = {
+  label: string
+  value: string
 }
 
-export const SelectModal = ({
+type Props<TItem extends BaseSelectItem = BaseSelectItem> = {
+  variant?: ButtonVariant
+  triggerClassName?: string
+  data: TItem[]
+  value: TItem
+  onChange: (model: TItem) => void
+  title: string
+  renderLabel?: (value: TItem) => React.ReactNode
+  renderListItem?: (item: TItem) => React.ReactNode
+}
+
+export const SelectModal = <TItem extends BaseSelectItem = BaseSelectItem>({
   data,
   value,
   onChange,
   title,
   renderLabel,
+  renderListItem,
   variant,
   triggerClassName,
-}: Props) => {
+}: Props<TItem>) => {
   const { theme } = useUniwind()
   const isDark = theme === 'dark'
 
@@ -43,7 +49,7 @@ export const SelectModal = ({
 
   const filteredData = data.filter((item) => {
     const query = searchQuery.toLowerCase()
-    return item.label.toLowerCase().includes(query) || item.emoji.includes(query)
+    return item.label.toLowerCase().includes(query)
   })
 
   return (
@@ -89,11 +95,7 @@ export const SelectModal = ({
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft)
           }}
         >
-          {renderLabel ? (
-            renderLabel(value)
-          ) : (
-            <Button.Label>{`${value.emoji} ${value.label}`}</Button.Label>
-          )}
+          {renderLabel ? renderLabel(value) : <Button.Label>{value.label}</Button.Label>}
         </Button>
       </Select.Trigger>
 
@@ -169,8 +171,9 @@ export const SelectModal = ({
             <Select.Close>
               <View style={{ height: insets.top + 100 }} />
             </Select.Close>
+
             {filteredData.map((m) => (
-              <SelectItem key={m.value} data={m} isDark={isDark} />
+              <SelectItem key={m.value} data={m} isDark={isDark} renderItem={renderListItem} />
             ))}
           </AnimatedScrollView>
         </SelectContentContainer>

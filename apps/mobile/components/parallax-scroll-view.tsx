@@ -1,7 +1,7 @@
-import { LinearGradient } from 'expo-linear-gradient'
+import { LinearGradient as ExpoLinearGradient } from 'expo-linear-gradient'
 import { colorKit, useThemeColor } from 'heroui-native'
 import type { PropsWithChildren, ReactElement } from 'react'
-import { StyleSheet, useWindowDimensions, View } from 'react-native'
+import { useWindowDimensions, View } from 'react-native'
 import Animated, {
   type AnimatedRef,
   interpolate,
@@ -12,7 +12,8 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { withUniwind } from 'uniwind'
 
-const StyleAnimatedView = withUniwind(Animated.View)
+const AnimatedView = withUniwind(Animated.View)
+const LinearGradient = withUniwind(ExpoLinearGradient)
 
 type Props = PropsWithChildren<{
   headerImage: ReactElement
@@ -63,28 +64,18 @@ export default function ParallaxScrollView({
       contentContainerStyle={{ paddingBottom: insets.bottom + 12 }}
       scrollEnabled={scrollEnabled}
     >
-      <StyleAnimatedView
+      <AnimatedView
         className="overflow-hidden"
         style={[{ height: headerHeight }, headerAnimatedStyle]}
       >
         {headerImage}
         <LinearGradient
           colors={[colorKit.setAlpha(themeColorBackground, 0).hex(), themeColorBackground]}
-          style={styles.gradient}
+          className="absolute bottom-0 left-0 right-0 h-[200px]"
         />
-      </StyleAnimatedView>
+      </AnimatedView>
+
       <View className="flex-1 p-4 overflow-hidden -mt-[100px] z-50">{children}</View>
     </Animated.ScrollView>
   )
 }
-
-const styles = StyleSheet.create({
-  gradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 200,
-    pointerEvents: 'none',
-  },
-})

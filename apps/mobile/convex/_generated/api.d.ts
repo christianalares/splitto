@@ -9,9 +9,9 @@
  */
 
 import type * as auth from "../auth.js";
+import type * as expenses from "../expenses.js";
 import type * as groups from "../groups.js";
 import type * as http from "../http.js";
-import type * as posts from "../posts.js";
 import type * as upload from "../upload.js";
 import type * as users from "../users.js";
 
@@ -23,9 +23,9 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   auth: typeof auth;
+  expenses: typeof expenses;
   groups: typeof groups;
   http: typeof http;
-  posts: typeof posts;
   upload: typeof upload;
   users: typeof users;
 }>;

@@ -4,12 +4,6 @@ import { v } from 'convex/values'
 
 export default defineSchema({
   ...authTables,
-  // Posts
-  posts: defineTable({
-    title: v.string(),
-    content: v.string(),
-  }),
-
   // Groups
   groups: defineTable({
     name: v.string(),
@@ -30,10 +24,11 @@ export default defineSchema({
   // Expenses
   expenses: defineTable({
     groupId: v.id('groups'),
-    userId: v.id('users'),
+    userId: v.id('users'), // who paid for the expense
     amount: v.number(),
+    currency: v.string(), // currency code (e.g., "USD", "EUR")
     description: v.string(),
-    expenseDate: v.number(),
+    expenseDate: v.number(), // timestamp of when expense occurred
   })
     .index('by_groupId', ['groupId'])
     .index('by_userId', ['userId']),

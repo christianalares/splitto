@@ -1,17 +1,16 @@
 import { useRouter } from 'expo-router'
-import { Card, Chip, cn, PressableFeedback } from 'heroui-native'
+import { Card, cn, PressableFeedback } from 'heroui-native'
 import { Image, Text, View } from 'react-native'
 import type { QueryResults } from '@/query-keys'
+import { BalancePopover } from './balance-popover'
 import { UserAvatar } from './ui/user-avatar'
 
 type GroupCardProps = {
   group: QueryResults['groups']['get'][number]
-  index: number
 }
 
-export const GroupCard = ({ group, index }: GroupCardProps) => {
+export const GroupCard = ({ group }: GroupCardProps) => {
   const router = useRouter()
-  const isPlus = index % 2 === 0
 
   const handlePress = () => {
     router.push({
@@ -51,17 +50,7 @@ export const GroupCard = ({ group, index }: GroupCardProps) => {
                 ))}
               </View>
 
-              <View>
-                <Chip variant="soft" color={isPlus ? 'success' : 'danger'}>
-                  <Chip.Label>
-                    {new Intl.NumberFormat('en-US', {
-                      style: 'currency',
-                      currency: 'USD',
-                      maximumFractionDigits: 0,
-                    }).format(isPlus ? 127 : -248)}
-                  </Chip.Label>
-                </Chip>
-              </View>
+              <BalancePopover groupId={group._id} />
             </View>
           </Card.Footer>
         </View>

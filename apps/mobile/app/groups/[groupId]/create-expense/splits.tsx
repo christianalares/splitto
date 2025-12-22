@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
+import { useConvexMutation } from '@convex-dev/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { Button, Checkbox, cn, TextField } from 'heroui-native'
 import { useFieldArray, useWatch } from 'react-hook-form'
@@ -8,6 +9,7 @@ import z from 'zod'
 import { Icon } from '@/components/ui/icon'
 import { ProgressBar } from '@/components/ui/progress-bar'
 import { UserAvatar } from '@/components/ui/user-avatar'
+import { api } from '@/convex/_generated/api'
 import type { Id } from '@/convex/_generated/dataModel'
 import { type Currency, getCurrencyByCode } from '@/currencies'
 import { useZodForm } from '@/hooks/use-zod-form'
@@ -39,19 +41,35 @@ type InnerSplitScreenProps = {
 const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
   const router = useRouter()
 
+  const createExpenseMutation = useMutation({
+    mutationFn: useConvexMutation(api.expenses.createExpense),
+    onSuccess: () => {
+      router.replace({
+        pathname: '/groups/[groupId]',
+        params: { groupId: group._id },
+      })
+    },
+  })
+
   const {
     amount: amountString,
     description,
     currency,
+    userId,
   } = useLocalSearchParams<{
     amount: string
     description: string
     currency: Currency['code']
+    userId: Id<'users'>
   }>()
 
   const amount = Number(amountString)
 
-  const distributedAmounts = distributeAmount(amount, group.members.length)
+  const distributedAmounts = distributeAmount({
+    amount,
+    userIds: group.members.map((m) => m.id),
+    priorityUserId: userId,
+  })
 
   const form = useZodForm(formSchema, {
     defaultValues: {
@@ -61,6 +79,23 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
         isActive: true,
       })),
     },
+  })
+
+  const handleSubmit = form.handleSubmit((values) => {
+    createExpenseMutation.mutate({
+      groupId: group._id,
+      amount,
+      currency,
+      description,
+      paidByUserId: userId,
+      expenseDate: Date.now(),
+      splits: values.splits
+        .filter((split) => split.isActive)
+        .map((split) => ({
+          userId: split.userId as Id<'users'>,
+          amount: typeof split.amount === 'string' ? Number(split.amount) : split.amount,
+        })),
+    })
   })
 
   const splits = useFieldArray({
@@ -130,8 +165,11 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
                       'opacity-50': !item.isActive,
                     })}
                   >
-                    <UserAvatar name={foundMember.name} image={foundMember.image} size="md" />
+                    <UserAvatar name={foundMember.name} image={foundMember.image} size="sm" />
                     <Text className="text-foreground">{foundMember.name}</Text>
+                    {foundMember.id === userId && (
+                      <Icon name="receipt" size={4 * 4} className="text-accent" />
+                    )}
                   </View>
 
                   <View className="flex-row items-center justify-end gap-2 flex-1">
@@ -170,7 +208,11 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
               className="self-start"
               onPress={() => {
                 const activeRows = splitsWatched.filter((item) => item.isActive)
-                const distributedAmounts = distributeAmount(amount, activeRows.length)
+                const distributedAmounts = distributeAmount({
+                  amount,
+                  userIds: activeRows.map((row) => row.userId),
+                  priorityUserId: userId,
+                })
 
                 activeRows.forEach((item, activeIndex) => {
                   const index = splitsWatched.findIndex((i) => i.userId === item.userId)
@@ -186,9 +228,7 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
 
         <Button
           isDisabled={currentSum !== amount}
-          onPress={() => {
-            console.log('create')
-          }}
+          onPress={handleSubmit}
           className="mt-auto"
           layout={LinearTransition.springify()}
         >
@@ -203,7 +243,7 @@ const InnerSplitScreen = ({ group }: InnerSplitScreenProps) => {
 const formSchema = z.object({
   splits: z.array(
     z.object({
-      userId: z.string().transform((val) => val as Id<'users'>),
+      userId: z.custom<Id<'users'>>(),
       amount: z.union([z.string(), z.number()]).transform((val) => {
         const num = typeof val === 'string' ? Number(val) : val
         return Number.isNaN(num) ? 0 : num

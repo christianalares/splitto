@@ -6,11 +6,10 @@ import {
   ImagePlus,
   type LucideProps,
   Plus,
+  Receipt,
   Scale,
   Search,
   Settings,
-  TrendingDown,
-  TrendingUp,
   Users,
   X,
 } from 'lucide-react-native'
@@ -24,12 +23,11 @@ const icons = {
   fileStack: withUniwind(FileStack),
   chevronRight: withUniwind(ChevronRight),
   chevronLeft: withUniwind(ChevronLeft),
-  tendingDown: withUniwind(TrendingDown),
-  tendingUp: withUniwind(TrendingUp),
   imagePlus: withUniwind(ImagePlus),
   scale: withUniwind(Scale),
   search: withUniwind(Search),
   close: withUniwind(X),
+  receipt: withUniwind(Receipt),
 }
 
 export type IconName = keyof typeof icons

@@ -1,10 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
 import { Tabs } from 'expo-router'
 import { useThemeColor } from 'heroui-native'
 import { useUniwind } from 'uniwind'
 import { HapticTab } from '@/components/haptic-tab'
 import { Icon } from '@/components/ui/icon'
-import { queryKeys } from '@/query-keys'
 
 export default function TabLayout() {
   const { theme } = useUniwind()
@@ -12,9 +10,6 @@ export default function TabLayout() {
   const mutedColor = useThemeColor('muted')
   const backgroundColor = useThemeColor('background')
   const foregroundColor = useThemeColor('foreground')
-
-  // Prefetch posts
-  useQuery(queryKeys.posts.get())
 
   return (
     <Tabs
@@ -52,13 +47,6 @@ export default function TabLayout() {
         options={{
           title: 'Settings',
           tabBarIcon: ({ color }) => <Icon size={20} name="settings" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="posts"
-        options={{
-          title: 'Posts',
-          tabBarIcon: ({ color }) => <Icon size={20} name="fileStack" color={color} />,
         }}
       />
     </Tabs>

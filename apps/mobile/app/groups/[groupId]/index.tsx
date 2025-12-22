@@ -2,10 +2,11 @@ import { useQuery } from '@tanstack/react-query'
 import { Image as ExpoImage } from 'expo-image'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { Button, Chip, Tabs, useThemeColor } from 'heroui-native'
+import { Button, Card, Chip, Tabs, useThemeColor } from 'heroui-native'
+import groupBy from 'lodash.groupby'
 import type React from 'react'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { FlatList, StyleSheet, Text, View } from 'react-native'
 import Animated, {
   type AnimatedRef,
   interpolate,
@@ -17,32 +18,70 @@ import { withUniwind } from 'uniwind'
 import { Header } from '@/components/header'
 import ParallaxScrollView from '@/components/parallax-scroll-view'
 import { Icon } from '@/components/ui/icon'
+import { UserAvatar } from '@/components/ui/user-avatar'
 import type { Id } from '@/convex/_generated/dataModel'
+import { type Currency, getCurrencyByCode } from '@/currencies'
 import { type QueryResults, queryKeys } from '@/query-keys'
+import { formatCurrency, formatDate } from '@/utils'
 
 const Image = withUniwind(ExpoImage)
 
-const HeaderContent = ({ group: _group }: { group: QueryResults['groups']['getById'] }) => {
-  const isPlus = false
+const HeaderContent = ({ group }: { group: QueryResults['groups']['getById'] }) => {
+  // const { data: user } = useQuery(queryKeys.user.me())
+  const { data: expensesData } = useQuery(queryKeys.expenses.getByGroup(group._id))
+  const expenses = expensesData ?? []
+
+  const groupedByCurrency = Object.entries(groupBy(expenses, (expense) => expense.currency))
 
   return (
     <View className="flex-1 items-center justify-center">
-      <View>
-        <Chip
-          size="lg"
-          variant="soft"
-          color={isPlus ? 'success' : 'danger'}
-          className={isPlus ? 'bg-green-100' : 'bg-red-100'}
+      <View className="mt-4">
+        {/* <Text
+          className="font-bold text-foreground"
+          style={{
+            textShadowColor: 'rgba(0, 0, 0, .2)',
+            textShadowOffset: { width: 1, height: 1 },
+            textShadowRadius: 2,
+          }}
         >
-          <Chip.Label className={isPlus ? 'text-green-600' : 'text-red-800'}>
-            {new Intl.NumberFormat('en-US', {
-              style: 'currency',
-              currency: 'USD',
-              maximumFractionDigits: 0,
-            }).format(isPlus ? 127 : -248)}
-          </Chip.Label>
-        </Chip>
+          TOTAL SPENT:
+        </Text> */}
+
+        <View>
+          {groupedByCurrency.map(([currency, expenses]) => {
+            const totalForCurrency = expenses.reduce((acc, expense) => acc + expense.amount, 0)
+            const currencyData = getCurrencyByCode(currency as Currency['code'])
+
+            return (
+              <View key={currency} className="flex-row items-center gap-1">
+                <Text
+                  style={{
+                    textShadowColor: 'rgba(0, 0, 0, .2)',
+                    textShadowOffset: { width: 1, height: 1 },
+                    textShadowRadius: 2,
+                  }}
+                  className="text-3xl"
+                >
+                  {currencyData?.emoji}
+                </Text>
+
+                <Text
+                  className="text-foreground text-xl"
+                  style={{
+                    textShadowColor: 'rgba(0, 0, 0, .3)',
+                    textShadowOffset: { width: 1, height: 1 },
+                    textShadowRadius: 2,
+                  }}
+                >
+                  {formatCurrency(totalForCurrency, currency)}
+                </Text>
+              </View>
+            )
+          })}
+        </View>
       </View>
+
+      {/* <Text>Total spent: {totalSpent}</Text> */}
     </View>
   )
 }
@@ -84,6 +123,10 @@ export default function GroupDetailScreen() {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('expenses')
   const { groupId } = useLocalSearchParams<{ groupId: Id<'groups'>; name: string }>()
+
+  const { data } = useQuery(queryKeys.expenses.getByGroup(groupId))
+  const expenses = data ?? []
+
   const scrollRef = useAnimatedRef<Animated.ScrollView>()
   const scrollOffset = useScrollOffset(scrollRef)
 
@@ -101,7 +144,12 @@ export default function GroupDetailScreen() {
     <>
       <Header blurred={false}>
         <Animated.View style={backButtonAnimatedStyle}>
-          <Button isIconOnly onPress={() => router.back()} size="sm" variant="secondary">
+          <Button
+            isIconOnly
+            onPress={() => router.dismissTo('/(tabs)')}
+            size="sm"
+            variant="secondary"
+          >
             <Icon name="chevronLeft" className="text-foreground" />
           </Button>
         </Animated.View>
@@ -123,9 +171,9 @@ export default function GroupDetailScreen() {
           <Text
             className="text-3xl font-semibold text-foreground mb-2"
             style={{
-              textShadowColor: 'rgba(0, 0, 0, 0.4)',
-              textShadowOffset: { width: 0, height: 1 },
-              textShadowRadius: 4,
+              textShadowColor: 'rgba(0, 0, 0, .2)',
+              textShadowOffset: { width: 0, height: 0 },
+              textShadowRadius: 4 * 2,
             }}
           >
             {group.name}
@@ -148,66 +196,129 @@ export default function GroupDetailScreen() {
               </Tabs.Trigger>
             </Tabs.List>
 
-            <Tabs.Content value="expenses">
-              <Text>Expenses</Text>
+            <Tabs.Content value="expenses" className="mt-4">
+              <ExpensesTab expenses={expenses} />
             </Tabs.Content>
 
-            <Tabs.Content value="balance">
-              <Text>Balance</Text>
+            <Tabs.Content value="balance" className="mt-4">
+              <Text className="text-foreground">Balance</Text>
             </Tabs.Content>
 
-            <Tabs.Content value="payments">
-              <Text>Payments</Text>
+            <Tabs.Content value="payments" className="mt-4">
+              <Text className="text-foreground">Payments</Text>
             </Tabs.Content>
           </Tabs>
-
-          {/* Lorem sections for testing scroll */}
-          <View className="gap-4">
-            <View className="bg-card p-4 rounded-xl">
-              <Text className="text-lg font-medium text-foreground mb-2">About</Text>
-              <Text className="text-foreground">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris.
-              </Text>
-            </View>
-
-            <View className="bg-card p-4 rounded-xl">
-              <Text className="text-lg font-medium text-foreground mb-2">Members</Text>
-              <Text className="text-foreground">
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
-              </Text>
-            </View>
-
-            <View className="bg-card p-4 rounded-xl">
-              <Text className="text-lg font-medium text-foreground mb-2">Recent Activity</Text>
-              <Text className="text-foreground">
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-              </Text>
-            </View>
-
-            <View className="bg-card p-4 rounded-xl">
-              <Text className="text-lg font-medium text-foreground mb-2">Settings</Text>
-              <Text className="text-foreground">
-                Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
-              </Text>
-            </View>
-
-            <View className="bg-card p-4 rounded-xl">
-              <Text className="text-lg font-medium text-foreground mb-2">More Content</Text>
-              <Text className="text-foreground">
-                Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur,
-                adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore
-                magnam aliquam quaerat voluptatem.
-              </Text>
-            </View>
-          </View>
         </GroupDetalsWrapper>
       </View>
     </>
   )
+}
+
+type ExpensesTabProps = {
+  expenses: QueryResults['expenses']['getByGroup']
+}
+const ExpensesTab = ({ expenses }: ExpensesTabProps) => {
+  const { data: user } = useQuery(queryKeys.user.me())
+
+  const { groupId } = useLocalSearchParams<{ groupId: Id<'groups'>; name: string }>()
+
+  const router = useRouter()
+
+  if (!user) {
+    return null
+  }
+
+  return (
+    <FlatList
+      data={expenses}
+      scrollEnabled={false}
+      contentContainerClassName="gap-4"
+      ListEmptyComponent={
+        <View className="flex-1 items-center justify-center mt-8 h-full">
+          <Text className="text-xl text-muted">No expenses created yet</Text>
+          <Button
+            // isIconOnly
+            className="mt-4"
+            onPress={() =>
+              router.push({
+                pathname: '/groups/[groupId]/create-expense',
+                params: { groupId },
+              })
+            }
+          >
+            <Icon name="plus" className="text-white" />
+            <Button.Label>Create expense</Button.Label>
+          </Button>
+        </View>
+      }
+      renderItem={({ item }) => {
+        return (
+          <Card>
+            <Card.Header className="flex-row justify-between">
+              <View className="flex-row items-center gap-2">
+                <UserAvatar name={item.paidBy?.name ?? ''} image={item.paidBy?.image} size="sm" />
+
+                <View className="flex-col">
+                  <Card.Title>{item.description}</Card.Title>
+                  <Text className="text-xs text-muted">
+                    {formatDate(new Date(item.expenseDate))}
+                  </Text>
+                </View>
+              </View>
+
+              <Chip color="default" size="lg">
+                {/* <Text>{getCurrencyByCode(item.currency as Currency['code'])?.emoji}</Text> */}
+                <Chip.Label className="text-muted">
+                  {formatCurrency(item.amount, item.currency)}
+                </Chip.Label>
+              </Chip>
+              {/* <Text className="text-xl text-muted">
+                {formatCurrency(item.amount, item.currency)}
+              </Text> */}
+            </Card.Header>
+
+            <Card.Body>
+              <View className="mt-4">
+                <Text className="text-sm text-muted">{getPaidByText(item, user.id)}</Text>
+              </View>
+            </Card.Body>
+          </Card>
+        )
+      }}
+      keyExtractor={(item) => item._id}
+    />
+  )
+}
+
+const getPaidByText = (
+  expense: QueryResults['expenses']['getByGroup'][number],
+  userId: Id<'users'>,
+): string => {
+  const splitsCount = expense.splits.length
+  const isUserInSplits = expense.splits.some((split) => split.userId === userId)
+
+  // Case 1: Only you
+  if (isUserInSplits && splitsCount === 1) {
+    return 'Only you'
+  }
+
+  // Case 2: You and X others
+  if (isUserInSplits && splitsCount > 1) {
+    const othersCount = splitsCount - 1
+    return `You and ${othersCount} ${othersCount === 1 ? 'other' : 'others'}`
+  }
+
+  // Case 3: Only X
+  if (!isUserInSplits && splitsCount === 1) {
+    const person = expense.splits[0]
+    return `Only ${person.user?.name ?? 'Unknown'}`
+  }
+
+  // Case 4: X people
+  if (!isUserInSplits && splitsCount > 1) {
+    return `${splitsCount} people`
+  }
+
+  // Fallback
+  return `${splitsCount} people`
 }
