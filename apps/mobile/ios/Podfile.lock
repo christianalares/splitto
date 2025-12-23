@@ -6,7 +6,7 @@ PODS:
   - EXImageLoader (6.0.0):
     - ExpoModulesCore
     - React-Core
-  - Expo (54.0.29):
+  - Expo (54.0.30):
     - ExpoModulesCore
     - hermes-engine
     - RCTRequired
@@ -31,7 +31,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - ExpoAsset (12.0.11):
+  - ExpoAsset (12.0.12):
     - ExpoModulesCore
   - ExpoBlur (15.0.8):
     - ExpoModulesCore
@@ -43,7 +43,7 @@ PODS:
     - ExpoModulesCore
   - ExpoHaptics (15.0.8):
     - ExpoModulesCore
-  - ExpoHead (6.0.20):
+  - ExpoHead (6.0.21):
     - ExpoModulesCore
     - RNScreens
   - ExpoImage (3.0.11):
@@ -59,7 +59,7 @@ PODS:
     - ExpoModulesCore
   - ExpoLinearGradient (15.0.8):
     - ExpoModulesCore
-  - ExpoLinking (8.0.10):
+  - ExpoLinking (8.0.11):
     - ExpoModulesCore
   - ExpoModulesCore (3.0.29):
     - hermes-engine
@@ -86,7 +86,7 @@ PODS:
     - Yoga
   - ExpoSecureStore (15.0.8):
     - ExpoModulesCore
-  - ExpoSplashScreen (31.0.12):
+  - ExpoSplashScreen (31.0.13):
     - ExpoModulesCore
   - ExpoSymbols (1.0.8):
     - ExpoModulesCore
@@ -2120,9 +2120,9 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - SDWebImage (5.21.4):
-    - SDWebImage/Core (= 5.21.4)
-  - SDWebImage/Core (5.21.4)
+  - SDWebImage (5.21.5):
+    - SDWebImage/Core (= 5.21.5)
+  - SDWebImage/Core (5.21.5)
   - SDWebImageAVIFCoder (0.11.1):
     - libavif/core (>= 0.11.0)
     - SDWebImage (~> 5.10)
@@ -2134,29 +2134,29 @@ PODS:
   - Yoga (0.0.0)
 
 DEPENDENCIES:
-  - "EXApplication (from `../../../node_modules/.pnpm/expo-application@7.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_nkp7hneiy6pjvhrzcbbhdy55se/node_modules/expo-application/ios`)"
-  - "EXConstants (from `../../../node_modules/.pnpm/expo-constants@18.0.12_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_pvxhuqgtmmt7j6f3ts53jcjno4/node_modules/expo-constants/ios`)"
-  - "EXImageLoader (from `../../../node_modules/.pnpm/expo-image-loader@6.0.0_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router_7aa2mcwalrr33bnnlka7pe45ky/node_modules/expo-image-loader/ios`)"
-  - "Expo (from `../../../node_modules/.pnpm/expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.20_react-native@0.8_lb6w6ighrakw3s4en2pbxwkwbm/node_modules/expo`)"
-  - "ExpoAsset (from `../../../node_modules/.pnpm/expo-asset@12.0.11_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._7zyyjrz5vkrrlzfj6qs4ejujvy/node_modules/expo-asset/ios`)"
-  - "ExpoBlur (from `../../../node_modules/.pnpm/expo-blur@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.20_tbf6yuu37iwpyqy4xu4fzg6fyu/node_modules/expo-blur/ios`)"
-  - "ExpoCrypto (from `../../../node_modules/.pnpm/expo-crypto@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._nziezgiccjc36r6x6ly2xunkme/node_modules/expo-crypto/ios`)"
-  - "ExpoFileSystem (from `../../../node_modules/.pnpm/expo-file-system@19.0.21_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_nsbaxshguqgoisi47u4vogc6vy/node_modules/expo-file-system/ios`)"
-  - "ExpoFont (from `../../../node_modules/.pnpm/expo-font@14.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_dsj3it6kdtwgvufakoxt3p44i4/node_modules/expo-font/ios`)"
-  - "ExpoHaptics (from `../../../node_modules/.pnpm/expo-haptics@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0_qbe6vrua5brnnsvf6ydqaarkkm/node_modules/expo-haptics/ios`)"
-  - "ExpoHead (from `../../../node_modules/.pnpm/expo-router@6.0.20_@expo+metro-runtime@6.1.2_@react-native-masked-view+masked-view@0.3.2_reac_brbooi2uonsnyeou7wobp65lhq/node_modules/expo-router/ios`)"
-  - "ExpoImage (from `../../../node_modules/.pnpm/expo-image@3.0.11_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_itm5bcktmi4i6se6s5t43iz7le/node_modules/expo-image/ios`)"
-  - "ExpoImagePicker (from `../../../node_modules/.pnpm/expo-image-picker@17.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rout_bpb4ijsfov754qekmvzcir2ibe/node_modules/expo-image-picker/ios`)"
-  - "ExpoKeepAwake (from `../../../node_modules/.pnpm/expo-keep-awake@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_ogfhfckxrnynx3fwxv2zzvahyi/node_modules/expo-keep-awake/ios`)"
-  - "ExpoLinearGradient (from `../../../node_modules/.pnpm/expo-linear-gradient@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-ro_tpy2qxedtdxtgbg2i5f766ijiy/node_modules/expo-linear-gradient/ios`)"
-  - "ExpoLinking (from `../../../node_modules/.pnpm/expo-linking@8.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0_fyqix7qkwb4syjluqnmfueqqwy/node_modules/expo-linking/ios`)"
+  - "EXApplication (from `../../../node_modules/.pnpm/expo-application@7.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_itf5tdsfwfip6qjfry7jya7qeq/node_modules/expo-application/ios`)"
+  - "EXConstants (from `../../../node_modules/.pnpm/expo-constants@18.0.12_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_dkwfl4prsd4ueydbtgfo767hy4/node_modules/expo-constants/ios`)"
+  - "EXImageLoader (from `../../../node_modules/.pnpm/expo-image-loader@6.0.0_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router_avhfqzi3dae7xsw2uc5ar3z5xi/node_modules/expo-image-loader/ios`)"
+  - "Expo (from `../../../node_modules/.pnpm/expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.21_react-native@0.8_ssdtt5wfvmx5jmdipwnpsr6b4m/node_modules/expo`)"
+  - "ExpoAsset (from `../../../node_modules/.pnpm/expo-asset@12.0.12_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._zwli3shbtqjkdwxn4qpsaji7fi/node_modules/expo-asset/ios`)"
+  - "ExpoBlur (from `../../../node_modules/.pnpm/expo-blur@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.21_ykcpr4fif53ax3g6c6f37eo624/node_modules/expo-blur/ios`)"
+  - "ExpoCrypto (from `../../../node_modules/.pnpm/expo-crypto@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._5ge7jjc6qqkrwna5jjoyotpt2e/node_modules/expo-crypto/ios`)"
+  - "ExpoFileSystem (from `../../../node_modules/.pnpm/expo-file-system@19.0.21_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_t2wpe2zsyn3lrz5plil7ftdf2q/node_modules/expo-file-system/ios`)"
+  - "ExpoFont (from `../../../node_modules/.pnpm/expo-font@14.0.10_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_wyx3oyshmucffd5uu77go5s56q/node_modules/expo-font/ios`)"
+  - "ExpoHaptics (from `../../../node_modules/.pnpm/expo-haptics@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0_lwjlcvg2x7ojdz4npxaj3codfu/node_modules/expo-haptics/ios`)"
+  - "ExpoHead (from `../../../node_modules/.pnpm/expo-router@6.0.21_@expo+metro-runtime@6.1.2_@react-native-masked-view+masked-view@0.3.2_reac_q26t6ydfvxk7g7ih2arx743opy/node_modules/expo-router/ios`)"
+  - "ExpoImage (from `../../../node_modules/.pnpm/expo-image@3.0.11_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_okugexptggpkcxomi45hpoqwqe/node_modules/expo-image/ios`)"
+  - "ExpoImagePicker (from `../../../node_modules/.pnpm/expo-image-picker@17.0.10_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rout_btazc3crwt2gap22p5fqyh3tqu/node_modules/expo-image-picker/ios`)"
+  - "ExpoKeepAwake (from `../../../node_modules/.pnpm/expo-keep-awake@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_vajz6u37mtylb3e4uaasxehwya/node_modules/expo-keep-awake/ios`)"
+  - "ExpoLinearGradient (from `../../../node_modules/.pnpm/expo-linear-gradient@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-ro_mafriwqfmkffjtes5yk43q72f4/node_modules/expo-linear-gradient/ios`)"
+  - "ExpoLinking (from `../../../node_modules/.pnpm/expo-linking@8.0.11_expo@54.0.30_react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0__react@19.1.0/node_modules/expo-linking/ios`)"
   - "ExpoModulesCore (from `../../../node_modules/.pnpm/expo-modules-core@3.0.29_react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0__react@19.1.0/node_modules/expo-modules-core`)"
-  - "ExpoSecureStore (from `../../../node_modules/.pnpm/expo-secure-store@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_h3pmu7cvsranhuwcx4igjwvgdy/node_modules/expo-secure-store/ios`)"
-  - "ExpoSplashScreen (from `../../../node_modules/.pnpm/expo-splash-screen@31.0.12_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rou_eldsc3h5xltm4crzjkazk746i4/node_modules/expo-splash-screen/ios`)"
-  - "ExpoSymbols (from `../../../node_modules/.pnpm/expo-symbols@1.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._6eyuty5evijoyztg4e2wmys3ay/node_modules/expo-symbols/ios`)"
-  - "ExpoSystemUI (from `../../../node_modules/.pnpm/expo-system-ui@6.0.9_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6._4mi6otnq2pr2zaoyni2xouonm4/node_modules/expo-system-ui/ios`)"
-  - "ExpoUI (from `../../../node_modules/.pnpm/@expo+ui@0.2.0-beta.9_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6_e66djibolwpyv25ixcjig654tq/node_modules/@expo/ui/ios`)"
-  - "ExpoWebBrowser (from `../../../node_modules/.pnpm/expo-web-browser@15.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_djvw2acxe7fafvb5x4xteyn3h4/node_modules/expo-web-browser/ios`)"
+  - "ExpoSecureStore (from `../../../node_modules/.pnpm/expo-secure-store@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_5e6g2xsevet7gkodztmlfehcsy/node_modules/expo-secure-store/ios`)"
+  - "ExpoSplashScreen (from `../../../node_modules/.pnpm/expo-splash-screen@31.0.13_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rou_5ffutkv26m2ep2rrjl2numl7uu/node_modules/expo-splash-screen/ios`)"
+  - "ExpoSymbols (from `../../../node_modules/.pnpm/expo-symbols@1.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._4cr7wk2hndn7nw32xvuco5klii/node_modules/expo-symbols/ios`)"
+  - "ExpoSystemUI (from `../../../node_modules/.pnpm/expo-system-ui@6.0.9_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6._nj7tecxmi3i2ay4ed3cosk7p2m/node_modules/expo-system-ui/ios`)"
+  - "ExpoUI (from `../../../node_modules/.pnpm/@expo+ui@0.2.0-beta.9_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6_fqdb6gzrqcayeljbpbwvtoc4oe/node_modules/@expo/ui/ios`)"
+  - "ExpoWebBrowser (from `../../../node_modules/.pnpm/expo-web-browser@15.0.10_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_dnrfvemmf42btr5uaan35lcvdu/node_modules/expo-web-browser/ios`)"
   - "FBLazyVector (from `../../../node_modules/.pnpm/react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0/node_modules/react-native/Libraries/FBLazyVector`)"
   - "hermes-engine (from `../../../node_modules/.pnpm/react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0/node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)"
   - "RCTDeprecation (from `../../../node_modules/.pnpm/react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0/node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)"
@@ -2247,51 +2247,51 @@ SPEC REPOS:
 
 EXTERNAL SOURCES:
   EXApplication:
-    :path: "../../../node_modules/.pnpm/expo-application@7.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_nkp7hneiy6pjvhrzcbbhdy55se/node_modules/expo-application/ios"
+    :path: "../../../node_modules/.pnpm/expo-application@7.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_itf5tdsfwfip6qjfry7jya7qeq/node_modules/expo-application/ios"
   EXConstants:
-    :path: "../../../node_modules/.pnpm/expo-constants@18.0.12_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_pvxhuqgtmmt7j6f3ts53jcjno4/node_modules/expo-constants/ios"
+    :path: "../../../node_modules/.pnpm/expo-constants@18.0.12_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_dkwfl4prsd4ueydbtgfo767hy4/node_modules/expo-constants/ios"
   EXImageLoader:
-    :path: "../../../node_modules/.pnpm/expo-image-loader@6.0.0_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router_7aa2mcwalrr33bnnlka7pe45ky/node_modules/expo-image-loader/ios"
+    :path: "../../../node_modules/.pnpm/expo-image-loader@6.0.0_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router_avhfqzi3dae7xsw2uc5ar3z5xi/node_modules/expo-image-loader/ios"
   Expo:
-    :path: "../../../node_modules/.pnpm/expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.20_react-native@0.8_lb6w6ighrakw3s4en2pbxwkwbm/node_modules/expo"
+    :path: "../../../node_modules/.pnpm/expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.21_react-native@0.8_ssdtt5wfvmx5jmdipwnpsr6b4m/node_modules/expo"
   ExpoAsset:
-    :path: "../../../node_modules/.pnpm/expo-asset@12.0.11_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._7zyyjrz5vkrrlzfj6qs4ejujvy/node_modules/expo-asset/ios"
+    :path: "../../../node_modules/.pnpm/expo-asset@12.0.12_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._zwli3shbtqjkdwxn4qpsaji7fi/node_modules/expo-asset/ios"
   ExpoBlur:
-    :path: "../../../node_modules/.pnpm/expo-blur@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.20_tbf6yuu37iwpyqy4xu4fzg6fyu/node_modules/expo-blur/ios"
+    :path: "../../../node_modules/.pnpm/expo-blur@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.21_ykcpr4fif53ax3g6c6f37eo624/node_modules/expo-blur/ios"
   ExpoCrypto:
-    :path: "../../../node_modules/.pnpm/expo-crypto@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._nziezgiccjc36r6x6ly2xunkme/node_modules/expo-crypto/ios"
+    :path: "../../../node_modules/.pnpm/expo-crypto@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._5ge7jjc6qqkrwna5jjoyotpt2e/node_modules/expo-crypto/ios"
   ExpoFileSystem:
-    :path: "../../../node_modules/.pnpm/expo-file-system@19.0.21_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_nsbaxshguqgoisi47u4vogc6vy/node_modules/expo-file-system/ios"
+    :path: "../../../node_modules/.pnpm/expo-file-system@19.0.21_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_t2wpe2zsyn3lrz5plil7ftdf2q/node_modules/expo-file-system/ios"
   ExpoFont:
-    :path: "../../../node_modules/.pnpm/expo-font@14.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_dsj3it6kdtwgvufakoxt3p44i4/node_modules/expo-font/ios"
+    :path: "../../../node_modules/.pnpm/expo-font@14.0.10_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_wyx3oyshmucffd5uu77go5s56q/node_modules/expo-font/ios"
   ExpoHaptics:
-    :path: "../../../node_modules/.pnpm/expo-haptics@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0_qbe6vrua5brnnsvf6ydqaarkkm/node_modules/expo-haptics/ios"
+    :path: "../../../node_modules/.pnpm/expo-haptics@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0_lwjlcvg2x7ojdz4npxaj3codfu/node_modules/expo-haptics/ios"
   ExpoHead:
-    :path: "../../../node_modules/.pnpm/expo-router@6.0.20_@expo+metro-runtime@6.1.2_@react-native-masked-view+masked-view@0.3.2_reac_brbooi2uonsnyeou7wobp65lhq/node_modules/expo-router/ios"
+    :path: "../../../node_modules/.pnpm/expo-router@6.0.21_@expo+metro-runtime@6.1.2_@react-native-masked-view+masked-view@0.3.2_reac_q26t6ydfvxk7g7ih2arx743opy/node_modules/expo-router/ios"
   ExpoImage:
-    :path: "../../../node_modules/.pnpm/expo-image@3.0.11_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_itm5bcktmi4i6se6s5t43iz7le/node_modules/expo-image/ios"
+    :path: "../../../node_modules/.pnpm/expo-image@3.0.11_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0.2_okugexptggpkcxomi45hpoqwqe/node_modules/expo-image/ios"
   ExpoImagePicker:
-    :path: "../../../node_modules/.pnpm/expo-image-picker@17.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rout_bpb4ijsfov754qekmvzcir2ibe/node_modules/expo-image-picker/ios"
+    :path: "../../../node_modules/.pnpm/expo-image-picker@17.0.10_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rout_btazc3crwt2gap22p5fqyh3tqu/node_modules/expo-image-picker/ios"
   ExpoKeepAwake:
-    :path: "../../../node_modules/.pnpm/expo-keep-awake@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_ogfhfckxrnynx3fwxv2zzvahyi/node_modules/expo-keep-awake/ios"
+    :path: "../../../node_modules/.pnpm/expo-keep-awake@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@_vajz6u37mtylb3e4uaasxehwya/node_modules/expo-keep-awake/ios"
   ExpoLinearGradient:
-    :path: "../../../node_modules/.pnpm/expo-linear-gradient@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-ro_tpy2qxedtdxtgbg2i5f766ijiy/node_modules/expo-linear-gradient/ios"
+    :path: "../../../node_modules/.pnpm/expo-linear-gradient@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-ro_mafriwqfmkffjtes5yk43q72f4/node_modules/expo-linear-gradient/ios"
   ExpoLinking:
-    :path: "../../../node_modules/.pnpm/expo-linking@8.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0_fyqix7qkwb4syjluqnmfueqqwy/node_modules/expo-linking/ios"
+    :path: "../../../node_modules/.pnpm/expo-linking@8.0.11_expo@54.0.30_react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0__react@19.1.0/node_modules/expo-linking/ios"
   ExpoModulesCore:
     :path: "../../../node_modules/.pnpm/expo-modules-core@3.0.29_react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0__react@19.1.0/node_modules/expo-modules-core"
   ExpoSecureStore:
-    :path: "../../../node_modules/.pnpm/expo-secure-store@15.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_h3pmu7cvsranhuwcx4igjwvgdy/node_modules/expo-secure-store/ios"
+    :path: "../../../node_modules/.pnpm/expo-secure-store@15.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_5e6g2xsevet7gkodztmlfehcsy/node_modules/expo-secure-store/ios"
   ExpoSplashScreen:
-    :path: "../../../node_modules/.pnpm/expo-splash-screen@31.0.12_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rou_eldsc3h5xltm4crzjkazk746i4/node_modules/expo-splash-screen/ios"
+    :path: "../../../node_modules/.pnpm/expo-splash-screen@31.0.13_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-rou_5ffutkv26m2ep2rrjl2numl7uu/node_modules/expo-splash-screen/ios"
   ExpoSymbols:
-    :path: "../../../node_modules/.pnpm/expo-symbols@1.0.8_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._6eyuty5evijoyztg4e2wmys3ay/node_modules/expo-symbols/ios"
+    :path: "../../../node_modules/.pnpm/expo-symbols@1.0.8_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6.0._4cr7wk2hndn7nw32xvuco5klii/node_modules/expo-symbols/ios"
   ExpoSystemUI:
-    :path: "../../../node_modules/.pnpm/expo-system-ui@6.0.9_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6._4mi6otnq2pr2zaoyni2xouonm4/node_modules/expo-system-ui/ios"
+    :path: "../../../node_modules/.pnpm/expo-system-ui@6.0.9_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6._nj7tecxmi3i2ay4ed3cosk7p2m/node_modules/expo-system-ui/ios"
   ExpoUI:
-    :path: "../../../node_modules/.pnpm/@expo+ui@0.2.0-beta.9_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6_e66djibolwpyv25ixcjig654tq/node_modules/@expo/ui/ios"
+    :path: "../../../node_modules/.pnpm/@expo+ui@0.2.0-beta.9_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-router@6_fqdb6gzrqcayeljbpbwvtoc4oe/node_modules/@expo/ui/ios"
   ExpoWebBrowser:
-    :path: "../../../node_modules/.pnpm/expo-web-browser@15.0.10_expo@54.0.29_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_djvw2acxe7fafvb5x4xteyn3h4/node_modules/expo-web-browser/ios"
+    :path: "../../../node_modules/.pnpm/expo-web-browser@15.0.10_expo@54.0.30_@babel+core@7.28.5_@expo+metro-runtime@6.1.2_expo-route_dnrfvemmf42btr5uaan35lcvdu/node_modules/expo-web-browser/ios"
   FBLazyVector:
     :path: "../../../node_modules/.pnpm/react-native@0.81.5_@babel+core@7.28.5_@types+react@19.1.17_react@19.1.0/node_modules/react-native/Libraries/FBLazyVector"
   hermes-engine:
@@ -2450,22 +2450,22 @@ SPEC CHECKSUMS:
   EXApplication: 1e98d4b1dccdf30627f92917f4b2c5a53c330e5f
   EXConstants: 805f35b1b295c542ca6acce836f21a1f9ee104d5
   EXImageLoader: 189e3476581efe3ad4d1d3fb4735b7179eb26f05
-  Expo: 8fa2204bf8483fe546b4ec87c90d3ca189afc8db
-  ExpoAsset: 23a958e97d3d340919fe6774db35d563241e6c03
+  Expo: 60c21ba34593688a2a6e8445c1f8b44abb0e3fae
+  ExpoAsset: f867e55ceb428aab99e1e8c082b5aee7c159ea18
   ExpoBlur: b90747a3f22a8b6ceffd9cb0dc41a4184efdc656
   ExpoCrypto: b6105ebaa15d6b38a811e71e43b52cd934945322
   ExpoFileSystem: 858a44267a3e6e9057e0888ad7c7cfbf55d52063
   ExpoFont: 35ac6191ed86bbf56b3ebd2d9154eda9fad5b509
   ExpoHaptics: d3a6375d8dcc3a1083d003bc2298ff654fafb536
-  ExpoHead: 4dfca97cc1aad43603fbce30d369b9c6deebeefc
+  ExpoHead: 9719a74953454fac328e90f34eea55ebbb3bbbf9
   ExpoImage: 686f972bff29525733aa13357f6691dc90aa03d8
   ExpoImagePicker: 1af3e4e31512d2f34c95c2a3018a3edc40aee748
   ExpoKeepAwake: 55f75eca6499bb9e4231ebad6f3e9cb8f99c0296
   ExpoLinearGradient: 809102bdb979f590083af49f7fa4805cd931bd58
-  ExpoLinking: f4c4a351523da72a6bfa7e1f4ca92aee1043a3ca
+  ExpoLinking: 8f0aaf69aa56f832913030503b6263dc6f647f37
   ExpoModulesCore: f3da4f1ab5a8375d0beafab763739dbee8446583
   ExpoSecureStore: d32f751874a2ceb5aaeebeb3578e165c1ba2b24a
-  ExpoSplashScreen: 76af87337650d06926aa7d0157fe98b4fddca336
+  ExpoSplashScreen: bc3cffefca2716e5f22350ca109badd7e50ec14d
   ExpoSymbols: 349ee2b4d7d5ff3ea8436467914f8a67635aa354
   ExpoSystemUI: 2ad325f361a2fcd96a464e8574e19935c461c9cc
   ExpoUI: b75e5ed95b5966b273f1305346f4b5fd911360be
@@ -2548,7 +2548,7 @@ SPEC CHECKSUMS:
   RNScreens: d8d6f1792f6e7ac12b0190d33d8d390efc0c1845
   RNSVG: 31d6639663c249b7d5abc9728dde2041eb2a3c34
   RNWorklets: 8b892f9b03667cbf3f7f2dfeb051497289ff87bb
-  SDWebImage: d0184764be51240d49c761c37f53dd017e1ccaaf
+  SDWebImage: e9c98383c7572d713c1a0d7dd2783b10599b9838
   SDWebImageAVIFCoder: afe194a084e851f70228e4be35ef651df0fc5c57
   SDWebImageSVGCoder: 15a300a97ec1c8ac958f009c02220ac0402e936c
   SDWebImageWebPCoder: e38c0a70396191361d60c092933e22c20d5b1380

@@ -1,4 +1,5 @@
 import type { Id } from './convex/_generated/dataModel'
+import type { QueryResults } from './query-keys'
 
 export const getUserInitials = (name: string) => {
   const chunks = name.split(' ')
@@ -87,4 +88,37 @@ export const formatCurrency = (amount: number, currency: string) => {
 
 export const formatDate = (date: Date) => {
   return date.toLocaleDateString('sv-SE')
+}
+
+export const getPaidByText = (
+  expense: QueryResults['expenses']['getByGroup'][number],
+  userId: Id<'users'>,
+): string => {
+  const splitsCount = expense.splits.length
+  const isUserInSplits = expense.splits.some((split) => split.userId === userId)
+
+  // Case 1: Only you
+  if (isUserInSplits && splitsCount === 1) {
+    return 'Only you'
+  }
+
+  // Case 2: You and X others
+  if (isUserInSplits && splitsCount > 1) {
+    const othersCount = splitsCount - 1
+    return `You and ${othersCount} ${othersCount === 1 ? 'other' : 'others'}`
+  }
+
+  // Case 3: Only X
+  if (!isUserInSplits && splitsCount === 1) {
+    const person = expense.splits[0]
+    return `Only ${person.user?.name ?? 'Unknown'}`
+  }
+
+  // Case 4: X people
+  if (!isUserInSplits && splitsCount > 1) {
+    return `${splitsCount} people`
+  }
+
+  // Fallback
+  return `${splitsCount} people`
 }

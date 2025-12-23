@@ -22,7 +22,7 @@ import { UserAvatar } from '@/components/ui/user-avatar'
 import type { Id } from '@/convex/_generated/dataModel'
 import { type Currency, getCurrencyByCode } from '@/currencies'
 import { type QueryResults, queryKeys } from '@/query-keys'
-import { formatCurrency, formatDate } from '@/utils'
+import { formatCurrency, formatDate, getPaidByText } from '@/utils'
 
 const Image = withUniwind(ExpoImage)
 
@@ -297,37 +297,4 @@ const ExpensesTab = ({ expenses }: ExpensesTabProps) => {
       keyExtractor={(item) => item._id}
     />
   )
-}
-
-const getPaidByText = (
-  expense: QueryResults['expenses']['getByGroup'][number],
-  userId: Id<'users'>,
-): string => {
-  const splitsCount = expense.splits.length
-  const isUserInSplits = expense.splits.some((split) => split.userId === userId)
-
-  // Case 1: Only you
-  if (isUserInSplits && splitsCount === 1) {
-    return 'Only you'
-  }
-
-  // Case 2: You and X others
-  if (isUserInSplits && splitsCount > 1) {
-    const othersCount = splitsCount - 1
-    return `You and ${othersCount} ${othersCount === 1 ? 'other' : 'others'}`
-  }
-
-  // Case 3: Only X
-  if (!isUserInSplits && splitsCount === 1) {
-    const person = expense.splits[0]
-    return `Only ${person.user?.name ?? 'Unknown'}`
-  }
-
-  // Case 4: X people
-  if (!isUserInSplits && splitsCount > 1) {
-    return `${splitsCount} people`
-  }
-
-  // Fallback
-  return `${splitsCount} people`
 }

@@ -10,25 +10,16 @@ import 'react-native-reanimated'
 export const AppShell = () => {
   console.log(process.env.NODE_ENV)
   const { theme } = useUniwind()
-  const { isAuthenticated, isLoading } = useConvexAuth()
-
-  // Don't render navigation until we know auth state
-  if (process.env.NODE_ENV === 'production' && isLoading) {
-    return (
-      <View className="flex-1 items-center justify-center bg-background">
-        {/* You can add a spinner or splash screen here */}
-      </View>
-    )
-  }
+  const { isAuthenticated } = useConvexAuth()
 
   return (
     <View className="flex-1 bg-background">
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Protected guard={process.env.NODE_ENV === 'development' ? true : isAuthenticated}>
+        <Stack.Protected guard={isAuthenticated}>
           <Stack.Screen name="(tabs)" />
         </Stack.Protected>
 
-        <Stack.Protected guard={process.env.NODE_ENV === 'development' ? false : !isAuthenticated}>
+        <Stack.Protected guard={!isAuthenticated}>
           <Stack.Screen name="index" />
         </Stack.Protected>
 

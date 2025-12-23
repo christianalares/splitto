@@ -11,6 +11,8 @@ import {
   Scale,
   Search,
   Settings,
+  SquarePen,
+  Trash2,
   Users,
   X,
 } from 'lucide-react-native'
@@ -30,6 +32,8 @@ const icons = {
   close: withUniwind(X),
   receipt: withUniwind(Receipt),
   ellipsis: withUniwind(Ellipsis),
+  trash: withUniwind(Trash2),
+  squarePen: withUniwind(SquarePen),
 }
 
 export type IconName = keyof typeof icons

@@ -214,6 +214,41 @@ export const getExpenseById = query({
     expenseId: v.id('expenses'),
   },
   handler: async (ctx, args) => {
-    return await ctx.db.get(args.expenseId)
+    const userId = await getAuthUserId(ctx)
+
+    if (!userId) {
+      throw new Error('User not authenticated')
+    }
+
+    const expense = await ctx.db.get(args.expenseId)
+
+    if (!expense) {
+      throw new Error('Expense not found')
+    }
+
+    const expensePaidBy = await ctx.db.get(expense.userId)
+
+    // Get splits for this expense
+    const splits = await ctx.db
+      .query('expenseSplits')
+      .withIndex('by_expenseId', (q) => q.eq('expenseId', expense._id))
+      .collect()
+
+    // Get user info for each split
+    const splitsWithUsers = await Promise.all(
+      splits.map(async (split) => {
+        const user = await ctx.db.get(split.userId)
+        return {
+          ...split,
+          user,
+        }
+      }),
+    )
+
+    return {
+      ...expense,
+      paidBy: expensePaidBy,
+      splits: splitsWithUsers,
+    }
   },
 })
